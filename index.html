@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مفاجأة إلج</title>
+<meta name="claude:search" content="A playful romantic surprise page: ten stages of love questions and tiny games on a night sky full of floating hearts. A No button that runs away from the finger, a love meter that breaks, a heart that beats faster with each tap, flip cards, gift boxes, a short love story read page by page like a little book, a poem and a fireworks finale. Also called a love quiz, a will-you-be-mine page or a valentine surprise.">
+<meta name="theme-color" content="#1a0411">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://alhdrawiz6-ai.github.io/shahd/">
+<meta property="og:title" content="لعيون شهد ♥">
+<meta property="og:description" content="عندي إلج مفاجأة... افتحيها">
+<meta property="og:image" content="https://alhdrawiz6-ai.github.io/shahd/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 90'%3E%3Cpath fill='%23ff4d8d' d='M50 86C20 64 4 48 4 28C4 14 15 4 28 4C38 4 46 10 50 18C54 10 62 4 72 4C85 4 96 14 96 28C96 48 80 64 50 86Z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Lemonada:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--ink:#fff0f4;--blush:#ffc2d4;--rose:#ff4d8d;--gold:#ffd27a}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{background:#12020b radial-gradient(130% 90% at 50% -10%,#5c1238 0%,#2b0719 46%,#12020b 100%) fixed;color:var(--ink);font:16px/1.7 Lemonada,"Segoe UI",Tahoma,sans-serif;overflow:hidden;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+#sky{z-index:0}
+#dim{position:fixed;inset:0;z-index:1;background:rgba(8,1,6,.55);opacity:0;transition:opacity 1.4s;pointer-events:none}
+#app{position:relative;z-index:2;height:100%;display:flex;flex-direction:column}
+#fx{z-index:3;pointer-events:none}
+#bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:max(12px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 6px max(16px,env(safe-area-inset-left));transition:opacity .8s}
+#prog{display:flex;gap:5px;flex-wrap:wrap}
+#prog svg{width:21px;height:19px;overflow:visible}
+#prog path{fill:rgba(255,194,212,.12);stroke:rgba(255,194,212,.5);stroke-width:7;transition:fill .5s,stroke .5s}
+#prog .on path{fill:var(--rose);stroke:var(--rose)}
+#prog .now{animation:beat 1.2s infinite}
+#snd{width:44px;height:44px;flex:none;border-radius:50%;border:1px solid rgba(255,194,212,.3);background:rgba(255,255,255,.06);color:var(--blush);display:grid;place-items:center;cursor:pointer;padding:0}
+#snd svg{width:20px;height:20px}
+#snd .x,#snd.off .w{display:none}#snd.off .x{display:inline}
+#snd:focus-visible,.btn:focus-visible,.fc:focus-visible,.gift:focus-visible,.bh:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#stage{flex:1;display:flex;flex-direction:column;overflow-y:auto;padding:8px max(16px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+.card{--gap:24px;margin:auto;width:min(440px,100%);text-align:center;padding:28px 20px 26px;border-radius:30px;background:linear-gradient(180deg,rgba(78,16,49,.82),rgba(38,7,25,.88));border:1px solid rgba(255,180,205,.22);box-shadow:0 30px 80px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.08);transition:opacity .38s ease,transform .38s cubic-bezier(.2,.8,.2,1)}
+.card.out{opacity:0;transform:translateY(18px) scale(.96)}
+.k{font-size:14px;line-height:1.6;color:var(--blush);opacity:.75;margin:0 0 8px}
+h1{font:700 clamp(38px,11vw,52px)/1.3 "Aref Ruqaa",serif;margin:0 0 10px;color:#ffe6ee;text-wrap:balance}
+h1.sm{font-size:clamp(30px,8.4vw,40px);margin-top:4px}
+.sub{margin:0 auto;color:var(--blush);font-size:15.5px;line-height:1.65;max-width:34ch;min-height:1.65em;white-space:pre-line;text-wrap:balance}
+.row{display:flex;gap:14px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:var(--gap);transition:opacity .35s}
+.btn{white-space:nowrap;font:600 18px/1 Lemonada,sans-serif;border:0;border-radius:999px;padding:16px 30px;min-height:54px;color:#fff;background:linear-gradient(180deg,#ff6399,#df1d5a);box-shadow:0 10px 26px rgba(224,31,92,.45),inset 0 1px 0 rgba(255,255,255,.35);cursor:pointer;transition:transform .25s cubic-bezier(.2,.9,.3,1.4)}
+.btn:active{transform:scale(.95)}
+.btn.ghost{background:rgba(255,255,255,.07);color:var(--blush);box-shadow:none;border:1px solid rgba(255,194,212,.38)}
+#yes{padding:.88em 1.66em;min-height:0;transition:transform .25s cubic-bezier(.2,.9,.3,1.4),font-size .3s cubic-bezier(.2,.9,.3,1.4)}
+.run{transition:left .34s cubic-bezier(.2,.9,.3,1.25),top .34s cubic-bezier(.2,.9,.3,1.25)}
+.run.in{transition:left .55s cubic-bezier(.55,0,.8,.2),top .55s cubic-bezier(.55,0,.8,.2),transform .55s ease-in,opacity .55s ease-in;transform:scale(.15) rotate(-25deg);opacity:0;pointer-events:none}
+.ph{display:inline-block;flex:none;transition:width .45s ease}
+.gulp{animation:gulp .7s cubic-bezier(.3,1.6,.5,1)}
+@keyframes gulp{0%{transform:scale(1)}30%{transform:scale(1.28)}55%{transform:scale(.9)}100%{transform:scale(1)}}
+.fade{animation:fin .6s both}
+@keyframes fin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes beat{0%,100%{transform:scale(1)}14%{transform:scale(1.15)}28%{transform:scale(1)}42%{transform:scale(1.09)}}
+@keyframes bob{50%{transform:translateY(-8px)}}
+
+/* envelope */
+.env{--w:250px;position:relative;isolation:isolate;width:var(--w);height:calc(var(--w)*.64);margin:56px auto 0;perspective:700px;cursor:pointer;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.env.open{transform:translateY(44px)}
+.env.bob{animation:bob 4s ease-in-out infinite}
+.env>*{position:absolute;inset:0;border-radius:12px}
+.env .bk{background:#d97a98}
+.env .pp{inset:8% 8% auto;height:84%;background:#fff4f7;border-radius:8px;display:flex;justify-content:center;padding-top:8px;color:#b3123f;font:700 24px/1.4 "Aref Ruqaa",serif;transition:transform .8s .3s cubic-bezier(.2,.8,.2,1)}
+.env .l{background:#f2a1b9;clip-path:polygon(0 0,52% 56%,0 100%)}
+.env .r{background:#f2a1b9;clip-path:polygon(100% 0,48% 56%,100% 100%)}
+.env .b{background:#f8b9cb;clip-path:polygon(0 100%,50% 46%,100% 100%)}
+.env .fl{bottom:auto;height:58%;background:#ea8eab;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:50% 0;transition:transform .6s cubic-bezier(.4,0,.2,1),z-index 0s .3s;z-index:3}
+.env .seal{inset:auto;width:48px;height:48px;left:calc(50% - 24px);top:calc(58% - 32px);border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff6b8f,#c0143c 60%,#8a0a29);box-shadow:0 4px 10px rgba(0,0,0,.35),inset 0 -3px 0 rgba(0,0,0,.18);display:grid;place-items:center;z-index:4;transition:transform .35s,opacity .35s}
+.env .seal svg{width:22px;fill:#ffe1ea}
+.env.open .fl{transform:rotateX(180deg);z-index:-1}
+.env.open .seal{transform:scale(0);opacity:0}
+.env.open .pp{transform:translateY(-44%)}
+
+/* meter */
+.mt{margin:var(--gap) auto 0}
+.mv{display:flex;justify-content:center;align-items:baseline;gap:4px;direction:ltr;font:700 46px/1.1 Lemonada,sans-serif;color:#fff;margin-bottom:14px;min-height:52px;font-variant-numeric:tabular-nums}
+.tr{height:24px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,194,212,.25);overflow:hidden;position:relative}
+.fi{position:absolute;inset-block:0;inset-inline-start:0;width:0;background:linear-gradient(to left,#df1d5a,#ff8fb5);border-radius:999px}
+.ticks{display:flex;justify-content:space-between;font-size:13px;color:rgba(255,194,212,.6);margin-top:6px;padding-inline:4px}
+.shake{animation:shake .09s linear infinite}
+@keyframes shake{0%{transform:translate(1px,-1px)}50%{transform:translate(-2px,1px)}100%{transform:translate(1px,1px)}}
+
+/* big heart */
+.bh{display:grid;place-items:center;margin:8px auto 0;width:210px;height:210px;border:0;padding:0;border-radius:50%;background:radial-gradient(closest-side,rgba(255,77,141,.38),rgba(255,77,141,0));cursor:pointer;transition:transform .35s cubic-bezier(.3,1.6,.5,1),opacity .5s}
+.bh svg{width:150px;animation:beat 1.2s infinite}
+
+/* flip cards */
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:var(--gap)}
+.fc{perspective:800px;height:104px;border:0;padding:0;background:none;cursor:pointer;font:inherit;color:inherit}
+.fc .in{position:relative;display:block;width:100%;height:100%;transition:transform .7s cubic-bezier(.3,1.4,.4,1);transform-style:preserve-3d}
+.fc.on .in{transform:rotateY(180deg)}
+.fc .f,.fc .bb{position:absolute;inset:0;border-radius:18px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:grid;place-items:center;padding:8px 10px}
+.fc .f{background:linear-gradient(160deg,#ff6399,#b3124a);box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
+.fc .f svg{width:36px;fill:#ffe1ea}
+.fc .bb{transform:rotateY(180deg);background:#fff1f5;color:#5a0f2e;font-size:14px;line-height:1.6;font-weight:500;text-wrap:balance}
+
+/* gifts */
+.gifts{display:flex;justify-content:center;gap:20px;margin:calc(var(--gap) + 14px) 0 0}
+.gift{position:relative;width:82px;height:86px;border:0;background:none;padding:0;cursor:pointer}
+.gift .bx{position:absolute;left:7%;right:7%;bottom:0;height:62%;border-radius:8px;background:var(--c);box-shadow:inset 0 -10px 0 rgba(0,0,0,.13)}
+.gift .bx::before,.gift .ld::before{content:"";position:absolute;inset:0 calc(50% - 7px);background:var(--rb)}
+.gift .ld{position:absolute;left:0;right:0;top:20%;height:24%;border-radius:6px;background:var(--c2);z-index:2;transition:transform .6s cubic-bezier(.3,1.5,.5,1),opacity .6s}
+.gift .bow{position:absolute;left:50%;top:-15px}
+.gift .bow::before,.gift .bow::after{content:"";position:absolute;top:0;width:20px;height:13px;border:5px solid var(--rb);border-radius:50%}
+.gift .bow::before{right:0;transform:rotate(-22deg)}.gift .bow::after{left:0;transform:rotate(22deg)}
+.gift .ht{position:absolute;left:50%;top:38%;width:36px;margin-left:-18px;fill:#ff4d8d;transform:scale(0);transition:transform .55s .15s cubic-bezier(.3,1.7,.5,1)}
+.gift.open .ld{transform:translateY(-38px) rotate(-20deg);opacity:0}
+.gift.open .ht{transform:translateY(-30px) scale(1)}
+.wob{animation:wob 2.6s ease-in-out infinite}
+@keyframes wob{0%,78%,100%{transform:rotate(0)}84%{transform:rotate(-7deg)}90%{transform:rotate(7deg)}95%{transform:rotate(-3deg)}}
+.tix{display:grid;gap:8px;margin-top:var(--gap)}
+.tk{display:flex;gap:12px;align-items:center;text-align:start;border:2px dashed rgba(255,194,212,.5);border-radius:16px;padding:9px 12px;background:rgba(255,255,255,.05)}
+.tk span{text-wrap:balance;font-size:15px;line-height:1.6}
+.tk b{flex:none;font-size:13px;font-weight:600;color:var(--gold);border-inline-end:1px dashed rgba(255,194,212,.4);padding-inline-end:12px}
+
+/* catch */
+.play{position:relative;height:300px;margin-top:var(--gap);border-radius:22px;background:rgba(0,0,0,.2);border:1px solid rgba(255,194,212,.15);overflow:hidden;transition:opacity .5s}
+.fh{position:absolute;bottom:-66px;width:60px;height:60px;border:0;padding:0;background:none;cursor:pointer;animation:rise var(--t) linear forwards}
+.fh i{display:block;animation:sway 1.6s ease-in-out infinite alternate}
+.fh svg{width:48px;fill:var(--c)}
+@keyframes rise{to{transform:translateY(-390px)}}
+@keyframes sway{from{transform:translateX(-10px) rotate(-8deg)}to{transform:translateX(10px) rotate(8deg)}}
+
+/* options */
+.opts{display:grid;gap:12px;margin-top:var(--gap)}
+.gone{animation:gone .5s forwards}
+@keyframes gone{to{opacity:0;transform:scale(.5) rotate(-6deg)}}
+
+/* counter */
+.ctr{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:8px;margin-top:var(--gap)}
+.ctr div{background:rgba(255,255,255,.06);border:1px solid rgba(255,194,212,.2);border-radius:16px;padding:12px 4px 8px}
+.ctr b{display:block;font:700 clamp(20px,6.4vw,30px)/1.25 Lemonada,sans-serif;color:#fff;font-variant-numeric:tabular-nums}
+.ctr span{font-size:13px;color:var(--blush)}
+.ctr.c5{gap:6px}.ctr.c5 div{padding:10px 2px 7px}.ctr.c5 b{font-size:clamp(17px,5.2vw,25px)}.ctr.c5 span{font-size:12px}
+.pill{display:inline-block;margin:var(--gap) auto 0;padding:9px 18px;border-radius:999px;background:rgba(255,120,160,.14);border:1px solid rgba(255,194,212,.28);color:#ffe6ee;font-size:14.5px;line-height:1.6;text-wrap:balance;white-space:pre-line}
+
+/* our story: a little book */
+.book{margin-top:var(--gap)}
+.bt{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;text-align:start}
+.ct{font:700 21px/1.4 "Aref Ruqaa",serif;color:var(--gold)}
+.dots{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}
+.dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,194,212,.25);transition:background .4s}
+.dots i.on{background:var(--rose)}
+.pg{position:relative;background:#fff6f9;color:#3a0920;border-radius:14px;padding:22px 20px 24px;text-align:start;font:400 20px/2.05 Amiri,"Times New Roman",serif;min-height:250px;box-shadow:0 18px 40px rgba(0,0,0,.35),inset 0 0 0 1px rgba(192,20,60,.08);user-select:text;-webkit-user-select:text;cursor:pointer}
+.pg::before{content:"";position:absolute;inset:8px;border:1px solid rgba(192,20,60,.14);border-radius:9px;pointer-events:none}
+.pg p{margin:0;text-align:justify;text-wrap:pretty}
+.w{opacity:0;animation:wi .55s forwards;animation-delay:calc(var(--i) * 30ms)}
+.pg.all .w{animation:none;opacity:1}
+@keyframes wi{to{opacity:1}}
+.verse{text-align:center;font-size:20px;line-height:1.9}
+.verse+.verse{margin-top:4px}
+.orn{display:block;width:14px;margin:4px auto;fill:#d4114f;opacity:.55}
+.sig{display:block;text-align:end;color:#c0143c;font-weight:700;margin-top:10px}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:var(--gap)}
+.nav .btn{padding:14px 22px;min-height:50px;font-size:16px}
+.nav .btn[hidden]{display:inline-block;visibility:hidden}
+
+/* finale */
+#end{position:fixed;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px max(16px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));pointer-events:none}
+#end[hidden]{display:none}
+.pol{margin:0 0 16px;background:#fff;padding:10px 10px 8px;border-radius:4px;box-shadow:0 20px 50px rgba(0,0,0,.5);width:min(190px,46vw);rotate:-4deg}
+.pol img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
+.pol figcaption{font:700 18px/1.6 "Aref Ruqaa",serif;color:#b3123f}
+.emb{width:150px;margin-bottom:6px}
+.big{font:700 clamp(88px,27vw,156px)/1.3 "Aref Ruqaa",serif;margin-bottom:8px;color:#ffeaf1;text-shadow:0 0 26px rgba(255,77,141,.85),0 0 70px rgba(255,77,141,.45)}
+.nm{font:600 clamp(18px,5.4vw,26px)/1.5 Lemonada,sans-serif;color:#fff;margin-top:12px}
+.nm span{color:var(--rose)}
+.ln{color:var(--blush);margin-top:6px;font-size:16px;line-height:1.65;white-space:pre-line;text-wrap:balance;max-width:30ch}
+.hint{color:rgba(255,194,212,.7);font-size:14px;margin-top:22px}
+#again{pointer-events:auto;margin-top:14px}
+.pop{opacity:0;transform:scale(.6) translateY(24px);transition:opacity 1s,transform 1.2s cubic-bezier(.2,1.4,.4,1)}
+.pop.in{opacity:1;transform:none}
+
+@media (prefers-reduced-motion:reduce){#prog .now,.bh svg,.fh i,.wob,.env.bob{animation:none}}
+</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<div id="dim"></div>
+<main id="app">
+  <header id="bar">
+    <div id="prog" role="img" aria-label="المراحل العشرة"></div>
+    <button id="snd" aria-label="تشغيل أو كتم الصوت"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor" stroke="none"/><path class="w" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="x" d="M17 9l5 6M22 9l-5 6"/></svg></button>
+  </header>
+  <section id="stage"><div id="card" class="card out"></div></section>
+</main>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div id="end" hidden></div>
+<script>
+{
+/* =================== عدّل هنا =================== */
+const C = {
+  her: "شهد",       // اسمها
+  him: "كرار",      // اسمك
+  birthday: "2004-08-06", // تاريخ ميلادها: سنة-شهر-يوم (٦ آب ٢٠٠٤)
+  since: "",        // تاريخ بدايتكم مثل "2024-02-14" (إذا فارغ: عداد اليوم)
+  photo: "",        // صورتكم سوا، اسم ملف مثل "us.jpg" (اختياري)
+  song: "",         // أغنيتكم، ملف mp3 (اختياري؛ بدونه تشتغل موسيقى صندوق الموسيقى)
+  startYear: 2019,  // سنة بداية الحكاية
+  backYear: 2026,   // سنة رجوعها
+  reasons: [
+    "لأنج دورتي عليّ لحد ما لكيتيني",
+    "لأن سنين الغيبة ما كدرت تطلّعج من بالي",
+    "ضحكتج اللي تصلّح يومي كله",
+    "صوتج اللي رجّعلي شعور چنت أحسبه راح",
+    "تفاصيل حجينا الزغيرة",
+    "وألف سبب بعد... ما يكفيهن موقع"
+  ],
+  gifts: [
+    "حضن طويل... بلا سبب",
+    "طلعة وإنتِ تختارين المكان",
+    "يوم كامل... طلباتج أوامر"
+  ],
+  /* حكايتنا: كل سطر صفحة [عنوان الصفحة، النص] */
+  story: [
+    ["قبل كل شيء", "بعض الحكايات لا تنتهي حين يفترق أصحابها، وبعض الأشخاص مهما ابتعدوا يبقى لهم في القلب مكان لا تستطيع السنوات أن تشغله بغيرهم."],
+    ["2019 · البداية", "منذ عام 2019 بدأت حكايتنا، ومنذ ذلك الوقت كان لكِ في حياتي شيء مختلف عن الجميع. عشنا أياماً وتفاصيل وذكريات ربما مرّت عليكِ كما مرّت عليّ، لكنّها بالنسبة لي كانت جزءاً من عمرٍ لا يُنسى."],
+    ["الفراق", "ثم افترقنا، وغابت أخباركِ، وانقطعت الطرق بيننا، ومضت الأيام والسنوات، وكلّما مرّ الوقت كنت أظن أنني بدأت أعتاد غيابكِ، وأن الحياة أخذت كلّ واحدٍ منا إلى طريقه الآخر."],
+    ["الانتظار", "انتظرت طويلاً، وكان في داخلي أمل أن تجمعنا الأيام من جديد، لكنّ الأمل بدأ يخفت شيئاً فشيئاً، حتى أقنعت نفسي أن تلك الحكاية أصبحت من الماضي، وأن لقاءنا مرة أخرى أمرٌ لن يحدث."],
+    ["ومضت الحياة", "ومضت الحياة، وتغيّرت أشياء كثيرة، وكبرت السنوات، وحملت الأيام معها ما حملت، لكنّ بعض الذكريات بقيت كما هي، لا يغيّرها البعد ولا يمحوها مرور الزمن."],
+    ["2026 · العودة", "حتى جاء عام 2026، وعادت إليّ أخباركِ بطريقة لم أكن أتوقعها، بعد كل تلك السنوات، وبعد أن ظننت أن كل الطرق التي يمكن أن تجمعنا قد انتهت. بحثتِ عني حتى وجدتِ أثري، وعاد بيننا الحديث بعد غياب طويل."],
+    ["الباب القديم", "لا أستطيع أن أصف لكِ ماذا فعلت بي تلك العودة؛ كأن باباً قديماً فُتح في داخلي، وكأن السنوات التي مضت لم تكن كافية لتجعل تلك الذكريات غريبة عن قلبي."],
+    ["صوتكِ", "أصبحت أفرح بتفاصيل حديثنا الصغيرة، وأنتظر كلماتكِ، وأجد في أبسط الأشياء التي تجمعنا شيئاً من أيامنا القديمة. وربما لا تعلمين أن مجرد عودة صوتكِ إلى أيامي أعادت إليّ شعوراً ظننت أنني فقدته منذ زمن."],
+    ["لا تظنّي", "وإن بدا مني انشغال أو تأخر في الحديث، فلا تظني أن ذلك يعني أن وجودكِ لا يعنيني. فأنا لا أريد أن يكون يومٌ من الأيام سبباً في ضيقكِ، ولا أريد أن تشعري أن عودتكِ لم تكن تعني لي شيئاً."],
+    ["ما أردتُ أن تعرفيه", "لا أطلب من الزمن أن يعيد ما مضى، ولا من الأيام أن تتراجع، لكنني أردت أن تعرفي أن بعض الأشخاص لا يصبحون عاديين مهما طال غيابهم، وأن بعض اللقاءات تأتي متأخرة، لكنها توقظ في القلب أشياء لم تكن قد ماتت."]
+  ],
+  /* القصيدة: كل بيت [صدر، عجز] */
+  poem: [
+    ["مَضَتِ السِّنُونُ وَمَا مَضَى تَذْكَارُكِ", "وَظَلِلْتُ أَحْمِلُ فِي الْفُؤَادِ مَسَارَكِ"],
+    ["عَادَتْ خُطَاكِ، فَعَادَ عُمْرِي كُلُّهُ", "وَكَأَنَّمَا كَانَ الزَّمَانُ انْتِظَارَكِ"],
+    ["وَمَا كُنْتُ أَدْرِي أَنَّ بَعْضَ لِقَائِنَا", "يُعِيدُ لِقَلْبِ الْمَرْءِ عُمْرًا تَقَضَّى."],
+    ["وَإِنْ كَانَ هَذَا العُمْرُ قَدْ مَرَّ دُونَنَا", "فَإِنَّكِ فِي عُمْرِي الَّذِي لَمْ يَمُتْ بَعْدُ."]
+  ]
+};
+/* ================================================ */
+
+const $ = (s, r = document) => r.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const ar = n => Number(n).toLocaleString('ar-IQ', { useGrouping: n >= 10000 });
+const toAr = s => String(s).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+const rnd = (a, b) => a + Math.random() * (b - a);
+const pick = a => a[Math.random() * a.length | 0];
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const HEART = 'M50 86C20 64 4 48 4 28C4 14 15 4 28 4C38 4 46 10 50 18C54 10 62 4 72 4C85 4 96 14 96 28C96 48 80 64 50 86Z';
+const hsvg = (cls = '') => `<svg class="${cls}" viewBox="0 0 100 90" aria-hidden="true"><path d="${HEART}"/></svg>`;
+const HP = new Path2D(HEART);
+const HER = C.her && C.her !== 'حبيبتي' ? C.her : '';
+const parseDate = s => { const m = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(String(s || '').trim()); return m ? new Date(+m[1], m[2] - 1, +m[3]) : null; };
+const SINCE = parseDate(C.since);
+const BIRTH = parseDate(C.birthday);
+const MONTHS = ['كانون الثاني', 'شباط', 'آذار', 'نيسان', 'أيار', 'حزيران', 'تموز', 'آب', 'أيلول', 'تشرين الأول', 'تشرين الثاني', 'كانون الأول'];
+const BDAY_TODAY = () => { const n = new Date(); return !!BIRTH && n.getMonth() === BIRTH.getMonth() && n.getDate() === BIRTH.getDate(); };
+const buzz = p => { try { navigator.vibrate && navigator.vibrate(p); } catch (e) {} };
+
+/* ---------- sound ---------- */
+const A = { c: null, m: null, mg: null, nb: null, on: true, mus: false, el: null };
+try { A.on = localStorage.getItem('love-snd') !== 'off'; } catch (e) {}
+const mf = m => 440 * 2 ** ((m - 69) / 12);
+function ac() {
+  if (!A.c) {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    try {
+      A.c = new AC();
+      A.m = A.c.createGain(); A.m.gain.value = A.on ? 1 : 0;
+      const comp = A.c.createDynamicsCompressor();
+      A.m.connect(comp); comp.connect(A.c.destination);
+      A.nb = A.c.createBuffer(1, A.c.sampleRate, A.c.sampleRate);
+      const d = A.nb.getChannelData(0);
+      for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    } catch (e) { A.c = null; return null; }
+  }
+  if (A.c.state === 'suspended') A.c.resume().catch(() => {});
+  return A.c;
+}
+function note(f, t, dur, vol, dest) {
+  const c = A.c; if (!c) return;
+  const g = c.createGain();
+  g.gain.setValueAtTime(0, t);
+  g.gain.linearRampToValueAtTime(vol, t + .006);
+  g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+  g.connect(dest || A.m);
+  for (const [k, v] of [[1, 1], [2, .22], [3.01, .06]]) {
+    const o = c.createOscillator(), gg = c.createGain();
+    o.type = 'sine'; o.frequency.value = f * k; gg.gain.value = v;
+    o.connect(gg); gg.connect(g);
+    o.start(t); o.stop(t + dur + .05);
+  }
+}
+const PENTA = [77, 79, 81, 84, 86, 89, 91];
+function chime() { if (A.c && A.on) note(mf(pick(PENTA)), A.c.currentTime, 1.3, .1); }
+function sparkle() { if (!A.c || !A.on) return; const t = A.c.currentTime; [77, 81, 84, 89, 93].forEach((m, i) => note(mf(m), t + i * .07, 1.4, .08)); }
+function bloop() {
+  const c = A.c; if (!c || !A.on) return;
+  const t = c.currentTime, o = c.createOscillator(), g = c.createGain();
+  o.type = 'triangle'; o.frequency.setValueAtTime(420, t); o.frequency.exponentialRampToValueAtTime(940, t + .12);
+  g.gain.setValueAtTime(.07, t); g.gain.exponentialRampToValueAtTime(.0001, t + .2);
+  o.connect(g); g.connect(A.m); o.start(t); o.stop(t + .25);
+}
+function whistle() {
+  const c = A.c; if (!c || !A.on) return;
+  const t = c.currentTime, o = c.createOscillator(), g = c.createGain();
+  o.type = 'sine'; o.frequency.setValueAtTime(rnd(500, 700), t); o.frequency.exponentialRampToValueAtTime(rnd(1300, 1700), t + .8);
+  g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.012, t + .1); g.gain.exponentialRampToValueAtTime(.0001, t + .85);
+  o.connect(g); g.connect(A.m); o.start(t); o.stop(t + .9);
+}
+function boom(k = 1) {
+  const c = A.c; if (!c || !A.on) return;
+  const t = c.currentTime, s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain();
+  s.buffer = A.nb; f.type = 'lowpass';
+  f.frequency.setValueAtTime(1100, t); f.frequency.exponentialRampToValueAtTime(90, t + .8);
+  g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.5 * k, t + .015); g.gain.exponentialRampToValueAtTime(.0001, t + 1.3);
+  s.connect(f); f.connect(g); g.connect(A.m); s.start(t); s.stop(t + 1.4);
+}
+function crackle() {
+  const c = A.c; if (!c || !A.on) return;
+  const t0 = c.currentTime + .25;
+  for (let i = 0; i < 14; i++) {
+    const t = t0 + Math.random() * .7, s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain();
+    s.buffer = A.nb; f.type = 'highpass'; f.frequency.value = rnd(2500, 5500);
+    g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.06, t + .003); g.gain.exponentialRampToValueAtTime(.0001, t + .04);
+    s.connect(f); f.connect(g); g.connect(A.m); s.start(t, Math.random() * .5); s.stop(t + .06);
+  }
+}
+/* music box loop: F – Dm – Bb – C7 */
+const PROG = [[65, 69, 72, 76], [62, 65, 69, 72], [58, 62, 65, 69], [60, 64, 67, 70]];
+const PAT = [0, 1, 2, 3, 2, 1, 2, 1];
+let mt = 0, ms = 0;
+function sched() {
+  const c = A.c; if (!c || c.state !== 'running') return;
+  const e = 60 / 72 / 2;
+  if (mt < c.currentTime) mt = c.currentTime + .05;
+  while (mt < c.currentTime + .4) {
+    const ch = PROG[(ms >> 3) & 3], i = ms & 7;
+    note(mf(ch[PAT[i]] + 12), mt, 1.8, .05, A.mg);
+    if (i === 0) note(mf(ch[0] - 12), mt, 3, .06, A.mg);
+    if (i === 4 && Math.random() < .5) note(mf(ch[3] + 24), mt, 1.5, .025, A.mg);
+    mt += e; ms++;
+  }
+}
+function music() {
+  if (A.mus || !ac()) return;
+  A.mus = true;
+  if (C.song) {
+    A.el = new Audio(C.song); A.el.loop = true; A.el.volume = .6; A.el.muted = !A.on;
+    A.el.play().catch(() => { A.mus = false; });
+    return;
+  }
+  A.mg = A.c.createGain(); A.mg.gain.setValueAtTime(0, A.c.currentTime);
+  A.mg.gain.linearRampToValueAtTime(.9, A.c.currentTime + 3);
+  A.mg.connect(A.m);
+  setInterval(sched, 120);
+}
+const wake = () => { ac(); music(); };
+['pointerdown', 'touchend', 'click'].forEach(ev => addEventListener(ev, wake, true));
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) { A.c && A.c.suspend(); A.el && A.el.pause(); }
+  else { A.c && A.c.resume(); A.el && A.on && A.el.play().catch(() => {}); }
+});
+const snd = $('#snd');
+snd.classList.toggle('off', !A.on);
+snd.addEventListener('click', () => {
+  A.on = !A.on; snd.classList.toggle('off', !A.on);
+  if (A.m) A.m.gain.setTargetAtTime(A.on ? 1 : 0, A.c.currentTime, .05);
+  if (A.el) A.el.muted = !A.on;
+  try { localStorage.setItem('love-snd', A.on ? 'on' : 'off'); } catch (e) {}
+});
+
+/* ---------- canvases: sky + effects ---------- */
+const sky = $('#sky'), sc = sky.getContext('2d'), fx = $('#fx'), fc = fx.getContext('2d');
+let W = 0, H = 0, DPR = 1, stars = [], floaters = [];
+function mkSprite(col) {
+  const n = 96, c = document.createElement('canvas'); c.width = c.height = n;
+  const x = c.getContext('2d');
+  x.shadowColor = col; x.shadowBlur = 14;
+  x.translate(n * .2, n * .22); x.scale(n * .6 / 100, n * .6 / 100);
+  x.fillStyle = col; x.fill(HP);
+  x.shadowBlur = 0; x.fillStyle = 'rgba(255,255,255,.5)';
+  x.beginPath(); x.ellipse(27, 24, 10, 6, -.6, 0, 6.283); x.fill();
+  return c;
+}
+const SP = ['#ff4d8d', '#ff7aa8', '#ffc2d4', '#e8215f', '#ffe3ec', '#ff3d6e'].map(mkSprite);
+const FW = ['#ff4d8d', '#ff8fb5', '#ffd27a', '#ffffff', '#ff2f6d', '#ffc2d4'];
+function newFloater(any) {
+  const s = 10 + Math.random() ** 2 * 40;
+  return { x: Math.random() * W, y: any ? Math.random() * H : H + s, s, v: rnd(.25, .75), p: Math.random() * 6.28, a: rnd(.15, .45), amp: rnd(10, 40), sp: pick(SP) };
+}
+function size() {
+  const w = innerWidth, h = innerHeight, reseed = Math.abs(w - W) > 40 || !stars.length;
+  DPR = Math.min(devicePixelRatio || 1, 2); W = w; H = h;
+  for (const c of [sky, fx]) { c.width = Math.round(W * DPR); c.height = Math.round(H * DPR); }
+  sc.setTransform(DPR, 0, 0, DPR, 0, 0); fc.setTransform(DPR, 0, 0, DPR, 0, 0);
+  if (reseed) {
+    stars = Array.from({ length: Math.min(320, Math.round(W * H / 4800)) }, () => ({ x: Math.random() * W, y: Math.random() * H * .9, r: rnd(.4, 1.7), p: Math.random() * 6.28, s: rnd(.5, 2) }));
+    floaters = Array.from({ length: RM ? 6 : Math.round(Math.min(26, 8 + W * H / 40000)) }, () => newFloater(true));
+  }
+}
+size();
+let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(size, 120); });
+
+function drawSky(dt, t) {
+  sc.clearRect(0, 0, W, H);
+  sc.fillStyle = '#fff';
+  for (const s of stars) {
+    sc.globalAlpha = .2 + .65 * (.5 + .5 * Math.sin(t * .001 * s.s + s.p));
+    sc.beginPath(); sc.arc(s.x, s.y, s.r, 0, 6.283); sc.fill();
+  }
+  for (const f of floaters) {
+    if (!RM) f.y -= f.v * dt;
+    if (f.y < -f.s * 2) Object.assign(f, newFloater(false));
+    const x = f.x + Math.sin(t * .0006 + f.p) * f.amp, S = f.s * 1.65;
+    sc.globalAlpha = f.a; sc.drawImage(f.sp, x - S / 2, f.y - S / 2, S, S);
+  }
+  sc.globalAlpha = 1;
+}
+
+const P = [], R = [];
+function burst(x, y, n = 20, o = {}) {
+  if (RM) n = Math.ceil(n / 3);
+  for (let i = 0; i < n; i++) {
+    const a = Math.random() * 6.283, v = (o.big ? 3 : 1.6) + Math.random() * (o.big ? 7 : 4);
+    P.push({ k: 0, x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - (o.up ? 3.5 : 1.5), g: .12, d: .965, l: 1, dl: rnd(.011, .022), s: (o.big ? 16 : 11) + Math.random() * (o.big ? 24 : 14), sp: pick(SP), r: rnd(-.4, .4), vr: rnd(-.08, .08) });
+  }
+}
+function rain(n, fast) {
+  for (let i = 0; i < n; i++) P.push({ k: 0, x: Math.random() * W, y: -30 - Math.random() * H * .4, vx: rnd(-.4, .4), vy: fast ? rnd(2.6, 4.2) : rnd(1, 2.4), g: .004, d: .998, l: 1, dl: fast ? .005 : .0022, s: rnd(12, 30), sp: pick(SP), r: rnd(-.5, .5), vr: rnd(-.03, .03) });
+}
+function explode(x, y, kind, c) {
+  const push = (vx, vy, o) => P.push(Object.assign({ k: 1, x, y, vx, vy, g: .045, d: .972, l: 1, dl: rnd(.010, .016), c, w: 2, tw: Math.random() < .3 }, o));
+  const m = RM ? .4 : 1;
+  P.push({ k: 2, x, y, vx: 0, vy: 0, g: 0, d: 1, l: 1, dl: .07, s: kind === 'heart' ? 170 : 110 });
+  if (kind === 'heart') {
+    const N = Math.round(130 * m);
+    for (let i = 0; i < N; i++) {
+      const t = i / N * 6.2832, hx = 16 * Math.sin(t) ** 3, hy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+      push(hx * .32, hy * .32, { g: .012, d: .965, dl: .0085, c: i % 3 ? c : '#ffffff', w: 2.4 });
+    }
+    burst(x, y, 14, { big: 1 });
+  } else if (kind === 'ring') {
+    const N = Math.round(70 * m), c2 = pick(FW);
+    for (let i = 0; i < N; i++) { const a = i / N * 6.283; push(Math.cos(a) * 3.6, Math.sin(a) * 3.6); push(Math.cos(a) * 1.9, Math.sin(a) * 1.9, { c: c2 }); }
+  } else if (kind === 'willow') {
+    for (let i = 0, N = Math.round(85 * m); i < N; i++) { const a = Math.random() * 6.283, v = Math.sqrt(Math.random()) * 3.6; push(Math.cos(a) * v, Math.sin(a) * v, { c: '#ffd27a', g: .028, d: .955, dl: .0055, w: 1.6, tw: true }); }
+  } else {
+    const c2 = pick(FW);
+    for (let i = 0, N = Math.round(100 * m); i < N; i++) { const a = Math.random() * 6.283, v = Math.sqrt(Math.random()) * 4 + .4; push(Math.cos(a) * v, Math.sin(a) * v, { c: i % 2 ? c : c2 }); }
+  }
+  boom(kind === 'heart' ? 1.2 : rnd(.6, 1));
+  if (kind === 'willow' || Math.random() < .4) crackle();
+}
+function launch(tx, ty, kind) {
+  const x0 = tx + rnd(-40, 40), y0 = H + 10, g = .05, vy = -Math.sqrt(2 * g * (y0 - ty));
+  R.push({ x: x0, y: y0, vx: (tx - x0) / (-vy / g), vy, g, kind: kind || pick(['peony', 'ring', 'peony', 'willow']), c: pick(FW) });
+  whistle();
+}
+let fwOn = false, fwT = 0, fwN = 0;
+function fireworks(on) {
+  fwOn = on; fwT = 1600; fwN = 0;
+  if (on) {
+    [.22, .5, .78].forEach((f, i) => setTimeout(() => launch(W * f, H * rnd(.16, .3)), i * 240));
+    setTimeout(() => launch(W / 2, H * .3, 'heart'), 1100);
+  }
+}
+function drawFx(dt) {
+  fc.clearRect(0, 0, W, H);
+  if (fwOn) {
+    fwT -= dt * 16.67;
+    if (fwT <= 0) {
+      fwN++;
+      const big = fwN % 5 === 0;
+      launch(big ? W / 2 : W * rnd(.12, .88), big ? H * .3 : H * rnd(.1, .42), big ? 'heart' : null);
+      fwT = (RM ? 1500 : 420) + Math.random() * 650;
+    }
+    if (!RM && Math.random() < .08 * dt) rain(1);
+  }
+  for (let i = R.length - 1; i >= 0; i--) {
+    const r = R[i];
+    r.vy += r.g * dt; r.x += r.vx * dt; r.y += r.vy * dt;
+    P.push({ k: 1, x: r.x + rnd(-1, 1), y: r.y + 4, vx: rnd(-.2, .2), vy: rnd(.6, 1.2), g: .02, d: .96, l: .7, dl: .045, c: '#ffd9a8', w: 1.5 });
+    if (r.vy >= -.4) { explode(r.x, r.y, r.kind, r.c); R.splice(i, 1); }
+  }
+  for (let i = P.length - 1; i >= 0; i--) {
+    const p = P[i], dd = Math.pow(p.d, dt);
+    p.vx *= dd; p.vy = p.vy * dd + p.g * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.l -= p.dl * dt;
+    if (p.l <= 0 || p.y > H + 90 || p.x < -90 || p.x > W + 90) { P[i] = P[P.length - 1]; P.pop(); }
+  }
+  if (P.length > 2600) P.splice(0, P.length - 2600);
+  fc.globalCompositeOperation = 'lighter';
+  for (const p of P) {
+    if (p.k === 0) continue;
+    const a = p.l < .35 ? p.l / .35 : 1;
+    if (p.k === 2) {
+      const g = fc.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.s);
+      g.addColorStop(0, `rgba(255,225,238,${.5 * a})`); g.addColorStop(1, 'rgba(255,110,165,0)');
+      fc.globalAlpha = 1; fc.fillStyle = g; fc.fillRect(p.x - p.s, p.y - p.s, p.s * 2, p.s * 2);
+      continue;
+    }
+    fc.globalAlpha = a * (p.tw ? .35 + Math.random() * .65 : 1);
+    fc.strokeStyle = p.c; fc.lineWidth = p.w;
+    fc.beginPath(); fc.moveTo(p.x - p.vx * 2.4, p.y - p.vy * 2.4); fc.lineTo(p.x + .01, p.y); fc.stroke();
+  }
+  fc.globalCompositeOperation = 'source-over';
+  for (const r of R) { fc.globalAlpha = 1; fc.fillStyle = '#fff6e8'; fc.beginPath(); fc.arc(r.x, r.y, 2.4, 0, 6.283); fc.fill(); }
+  for (const p of P) {
+    if (p.k !== 0) continue;
+    p.r += p.vr;
+    fc.globalAlpha = p.l < .35 ? p.l / .35 : 1;
+    const c = Math.cos(p.r), s = Math.sin(p.r), S = p.s * 1.65;
+    fc.setTransform(DPR * c, DPR * s, -DPR * s, DPR * c, DPR * p.x, DPR * p.y);
+    fc.drawImage(p.sp, -S / 2, -S / 2, S, S);
+  }
+  fc.setTransform(DPR, 0, 0, DPR, 0, 0); fc.globalAlpha = 1;
+}
+let last = performance.now();
+function loop(now) {
+  const dt = Math.min(3, (now - last) / 16.67); last = now;
+  if (!document.hidden) { drawSky(dt, now); drawFx(dt); }
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+
+/* ---------- the stages ---------- */
+const card = $('#card'), stage = $('#stage');
+let cur = -1, busy = false, bag = [];
+const later = (f, ms) => { const t = setTimeout(f, ms); bag.push(() => clearTimeout(t)); return t; };
+const every = (f, ms) => { const t = setInterval(f, ms); bag.push(() => clearInterval(t)); return t; };
+function clean() { bag.forEach(f => f()); bag = []; document.querySelectorAll('.run').forEach(b => b.remove()); }
+function el(tag, cls, html) { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+function center(e) { const r = e.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }
+function tap(e, n = 10) { const [x, y] = center(e); burst(x, y, n); chime(); buzz(12); }
+const fmt = s => s.length > 24 ? s.replace(/\.\.\.\s+/, '...\n') : s;
+function setText(e, t) { e.classList.remove('fade'); void e.offsetWidth; e.textContent = fmt(t); e.classList.add('fade'); e.classList.toggle('sm', e.tagName === 'H1' && t.length > 17); }
+function head(k, t, s) {
+  card.innerHTML = `<p class="k">${k}</p><h1${t.length > 17 ? ' class="sm"' : ''}>${t}</h1><p class="sub">${fmt(s || '')}</p>`;
+  return { h: $('h1', card), s: $('.sub', card) };
+}
+function rowWith(...els) { const r = el('div', 'row fade'); r.append(...els); return r; }
+function addNext(t) { const r = rowWith(nextBtn(t)); card.append(r); requestAnimationFrame(() => r.scrollIntoView({ block: 'nearest', behavior: 'smooth' })); }
+function nextBtn(t) { const b = el('button', 'btn', t); b.onclick = () => { tap(b, 14); go(cur + 1); }; return b; }
+function won() {
+  const h = $('#prog').children[cur - 1];
+  if (h && !h.classList.contains('on')) { h.classList.add('on'); h.classList.remove('now'); const [x, y] = center(h); burst(x, y, 8); }
+}
+function prog() {
+  const p = $('#prog');
+  if (!p.children.length) p.innerHTML = Array.from({ length: 10 }, () => hsvg()).join('');
+  [...p.children].forEach((h, i) => { h.classList.toggle('on', i < cur - 1 || cur > 10); h.classList.toggle('now', i === cur - 1 && cur <= 10); });
+}
+function go(i, instant) {
+  if (busy) return; busy = true;
+  clean(); card.classList.add('out');
+  setTimeout(() => {
+    cur = i; card.innerHTML = ''; S[i](); prog(); stage.scrollTop = 0;
+    card.classList.remove('out'); busy = false;
+  }, instant ? 30 : 380);
+}
+const envHTML = t => `<div class="env" role="img" aria-label="ظرف رسالة"><div class="bk"></div><div class="pp">${t}</div><div class="l"></div><div class="r"></div><div class="b"></div><div class="fl"></div><div class="seal">${hsvg()}</div></div>`;
+
+/* the "No" that runs away. Its old spot stays reserved, so "Yes" never slides under the finger,
+   and a touch on it never turns into a click on anything else. onMove(n) returning false ends the chase. */
+let noTouch = 0;
+function runaway(b, avoid, onMove, onEnd) {
+  let n = 0, ended = false, ph = null;
+  const move = () => {
+    if (ended) return;
+    noTouch = Date.now();
+    const r = b.getBoundingClientRect();
+    if (!b.classList.contains('run')) {
+      ph = el('span', 'ph'); ph.style.width = r.width + 'px'; ph.style.height = r.height + 'px';
+      b.replaceWith(ph);
+      Object.assign(b.style, { position: 'fixed', left: r.left + 'px', top: r.top + 'px', margin: '0', zIndex: 6 });
+      document.body.append(b); b.getBoundingClientRect(); b.classList.add('run');
+    }
+    n++;
+    if (onMove(n) === false) { ended = true; return absorb(); }
+    // land only in the open sky around the card (never on top of any text)
+    const w = b.offsetWidth, h = b.offsetHeight, top = 66, pad = 12, gap = 16;
+    const vw = innerWidth, vh = innerHeight, c = card.getBoundingClientRect();
+    const zones = [
+      [pad, top, vw - pad, c.top - gap],                 // above the card
+      [pad, c.bottom + gap, vw - pad, vh - pad],         // below the card
+      [pad, top, c.left - gap, vh - pad],                // left of it (wide screens)
+      [c.right + gap, top, vw - pad, vh - pad]           // right of it (wide screens)
+    ].filter(([x0, y0, x1, y1]) => x1 - x0 >= w && y1 - y0 >= h);
+    let x, y;
+    if (zones.length) {
+      const room = z => (z[2] - z[0] - w + 1) * (z[3] - z[1] - h + 1);
+      const total = zones.reduce((s, z) => s + room(z), 0);
+      for (let k = 0; k < 40; k++) {
+        let p = Math.random() * total, z = zones[0];
+        for (const q of zones) { if ((p -= room(q)) <= 0) { z = q; break; } }
+        x = z[0] + Math.random() * (z[2] - z[0] - w); y = z[1] + Math.random() * (z[3] - z[1] - h);
+        if (Math.hypot(x - r.left, y - r.top) > Math.min(vw, vh) * .25) break;
+      }
+    } else { // screen too small for any open space: at least keep clear of «إي»
+      const a = avoid.getBoundingClientRect(), m = 44;
+      let k = 0;
+      do { x = pad + Math.random() * Math.max(1, vw - w - pad * 2); y = top + Math.random() * Math.max(1, vh - h - top - pad); k++; }
+      while (k < 60 && x < a.right + m && x + w > a.left - m && y < a.bottom + m && y + h > a.top - m);
+    }
+    b.style.left = x + 'px'; b.style.top = y + 'px';
+    bloop(); buzz(8);
+  };
+  const absorb = () => {
+    const a = avoid.getBoundingClientRect();
+    b.classList.add('in');
+    b.style.left = (a.left + a.width / 2 - b.offsetWidth / 2) + 'px';
+    b.style.top = (a.top + a.height / 2 - b.offsetHeight / 2) + 'px';
+    whistle();
+    setTimeout(() => {
+      if (!b.isConnected) return;
+      b.remove();
+      if (ph) ph.style.width = '0px';
+      onEnd && onEnd();
+    }, 560);
+  };
+  b.addEventListener('touchstart', e => { e.preventDefault(); move(); }, { passive: false });
+  b.addEventListener('pointerdown', e => { e.preventDefault(); if (e.pointerType !== 'touch') move(); });
+  b.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); if (Date.now() - noTouch > 500) move(); });
+  b.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') move(); });
+}
+
+const S = [
+  /* 0 · the envelope */
+  () => {
+    card.innerHTML = `<p class="k">لعيون ${esc(C.her)}${BDAY_TODAY() ? ' · كل عام وإنتِ بخير' : ''}</p><h1>عندي إلج مفاجأة</h1><p class="sub">${fmt('بس قبلها لازم تعدّين عشر مراحل... وبلا غش')}</p>${envHTML('إلج')}<div class="row"><button class="btn" id="open">فكّي الرسالة</button></div>`;
+    const env = $('.env', card); env.classList.add('bob');
+    const open = () => {
+      if (env.classList.contains('open')) return;
+      env.classList.remove('bob'); env.classList.add('open'); $('#open').disabled = true; $('#open').parentNode.style.opacity = 0;
+      sparkle(); buzz([15, 40, 15]);
+      later(() => { const [x, y] = center(env); burst(x, y - 40, 44, { up: 1 }); }, 380);
+      later(() => go(1), 1700);
+    };
+    $('#open').onclick = open; env.onclick = open;
+  },
+  /* 1 · do you love me */
+  () => {
+    const t = head('أول مرحلة', 'تحبيني؟', HER ? `جاوبيني بصراحة يا ${esc(HER)}...` : 'جاوبيني بصراحة...');
+    const row = el('div', 'row', '<button class="btn" id="yes">إي</button><button class="btn ghost" id="no">لا</button>');
+    card.append(row);
+    const yes = $('#yes'), no = $('#no');
+    const say = ['لا', 'متأكدة؟', 'فكري زين', HER ? HER + '... عيب' : 'عيب', 'لا تكسرين خاطري',
+      'ما تلحكيه', 'زعلتيني', 'ماكو «لا» عدنا', 'آخر فرصة', 'خلاص... راح أصير «إي»'];
+    const subs = { 2: 'ههههه الزر يستحي منج', 5: (C.him || 'هو') + ' يكلج: لا تتعبين نفسج', 8: 'شوفي شيصير هسه...' };
+    runaway(no, yes, n => {
+      if (n >= say.length) return false;
+      no.textContent = say[n];
+      yes.style.fontSize = (18 * Math.min(1.5, 1 + n * .05)) + 'px';
+      if (subs[n]) setText(t.s, subs[n]);
+    }, () => {
+      const [x, y] = center(yes);
+      yes.classList.add('gulp'); burst(x, y, 34); sparkle(); buzz([20, 40, 60]);
+      yes.textContent = 'إي أكيد';
+      setText(t.s, 'حتى «لا» دخلت جوة «إي»... ماكو غير هالجواب');
+    });
+    yes.onclick = () => {
+      if (Date.now() - noTouch < 350) return;
+      clean();
+      const [x, y] = center(yes); burst(x, y, 50, { big: 1 }); sparkle(); buzz([20, 60, 20]);
+      row.remove(); won();
+      setText(t.h, 'چنت أدري'); setText(t.s, 'بس حبيت أسمعها منج');
+      later(() => addNext('كملي'), 700);
+    };
+  },
+  /* 2 · love meter */
+  () => {
+    const t = head('ثاني مرحلة', 'تريدين تعرفين شكد أحبج؟', 'خلي نقيسه بجهاز الحب');
+    const m = el('div', 'mt', '<div class="mv"><span>٪</span><span>٠</span></div><div class="tr"><div class="fi"></div></div><div class="ticks"><span>٠</span><span>٥٠</span><span>١٠٠</span></div>');
+    card.append(m);
+    const b = el('button', 'btn', 'قيسي'), row = rowWith(b); card.append(row);
+    const mv = $('.mv', m), fi = $('.fi', m), tr = $('.tr', m);
+    b.onclick = () => {
+      row.remove(); chime();
+      const t0 = performance.now(); let phase = 0, raf = 0;
+      bag.push(() => cancelAnimationFrame(raf));
+      const tick = () => {
+        const e = performance.now() - t0;
+        if (e < 1400) { const v = Math.round(100 * (1 - (1 - e / 1400) ** 3)); mv.innerHTML = `<span>٪</span><span>${ar(v)}</span>`; fi.style.width = v + '%'; }
+        else if (e < 3800) {
+          if (!phase) { phase = 1; m.classList.add('shake'); fi.style.width = '100%'; setText(t.s, 'شنو هذا؟! الجهاز ديحترك'); buzz([40, 30, 40, 30, 40]); }
+          mv.innerHTML = `<span>٪</span><span>${ar(Math.round(100 * 1000 ** ((e - 1400) / 2400)))}</span>`;
+          if (Math.random() < .25) { const r = tr.getBoundingClientRect(); burst(r.left + 6, r.top + r.height / 2, 2); }
+        } else {
+          m.classList.remove('shake'); mv.textContent = '∞';
+          const r = tr.getBoundingClientRect(); burst(r.left + r.width / 2, r.top, 60, { big: 1 }); sparkle(); buzz([30, 40, 80]);
+          won(); setText(t.h, 'حتى الجهاز ما تحمّل'); setText(t.s, 'حبي إلج ما ينقاس... ولا ينحسب');
+          later(() => addNext('يلا اللي بعده'), 800);
+          return;
+        }
+        raf = requestAnimationFrame(tick);
+      };
+      raf = requestAnimationFrame(tick);
+    };
+  },
+  /* 3 · beating heart */
+  () => {
+    const t = head('ثالث مرحلة', 'دوسي على قلبي', 'وشوفي شيصير بيه');
+    const b = el('button', 'bh', `<svg viewBox="0 0 100 90" aria-hidden="true"><defs><linearGradient id="hg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff6b9d"/><stop offset="1" stop-color="#d4114f"/></linearGradient></defs><path d="${HEART}" fill="url(#hg)"/><path d="M22 15C14 17 10 23 10 30" fill="none" stroke="#ffd0de" stroke-width="5" stroke-linecap="round" opacity=".75"/></svg>`);
+    b.setAttribute('aria-label', 'قلب'); card.append(b);
+    const msgs = ['دق... دق...', 'ديدق أسرع', 'شوفي شسويتي بيه', 'راح يطير من مكانه', 'بعد شوية...', 'بعد وحدة بس'];
+    const svg = $('svg', b); let n = 0;
+    b.onclick = () => {
+      n++; const [x, y] = center(b);
+      if (n < 7) {
+        burst(x, y - 20, 8 + n * 3); chime(); buzz(15 + n * 5);
+        b.style.transform = `scale(${1 + n * .07})`; svg.style.animationDuration = (1.2 - n * .14) + 's';
+        setText(t.s, msgs[n - 1]);
+      } else {
+        b.disabled = true; burst(x, y, 80, { big: 1 }); sparkle(); buzz([30, 50, 30, 50, 80]);
+        b.style.transform = 'scale(1.7)'; b.style.opacity = 0;
+        later(() => { b.remove(); won(); setText(t.h, 'هذا القلب صار مالتج'); setText(t.s, 'من ' + toAr(C.startYear) + '... وبعده مالتج'); later(() => addNext('كملي'), 900); }, 500);
+      }
+    };
+  },
+  /* 4 · reasons */
+  () => {
+    const t = head('رابع مرحلة', 'تدرين ليش أحبج؟', 'اقلبي الكروت وحدة وحدة');
+    const g = el('div', 'grid', C.reasons.map((r, i) => `<button class="fc" aria-label="سبب ${ar(i + 1)}"><span class="in"><span class="f">${hsvg()}</span><span class="bb">${esc(r)}</span></span></button>`).join(''));
+    card.append(g);
+    let k = 0;
+    g.querySelectorAll('.fc').forEach(c => c.onclick = () => {
+      if (c.classList.contains('on')) return;
+      c.classList.add('on'); tap(c, 8); k++;
+      if (k === C.reasons.length) { won(); setText(t.s, 'وهذا مو كلشي... بس الموقع ما يساع'); later(() => addNext('كملي'), 1000); }
+    });
+  },
+  /* 5 · gifts */
+  () => {
+    const t = head('خامس مرحلة', 'اختاري هدية', 'وحدة بس... فكري زين');
+    const cols = [['#ff4d8d', '#ff6fa3', '#ffe08a'], ['#fff0f5', '#ffffff', '#ff4d8d'], ['#c0143c', '#d93a5e', '#ffd27a']];
+    const gs = el('div', 'gifts', cols.map((c, i) => `<button class="gift wob" style="--c:${c[0]};--c2:${c[1]};--rb:${c[2]};animation-delay:${i * .35}s" aria-label="هدية ${ar(i + 1)}"><span class="bx"></span><span class="ld"><span class="bow"></span></span>${hsvg('ht')}</button>`).join(''));
+    const tix = el('div', 'tix');
+    card.append(gs, tix);
+    const gifts = [...gs.children]; let chosen = false;
+    const show = i => {
+      const g = gifts[i]; g.classList.remove('wob'); g.classList.add('open');
+      const [x, y] = center(g); burst(x, y - 10, 22); chime();
+      tix.append(el('div', 'tk fade', `<b>كوبون</b><span>${esc(C.gifts[i] || '')}</span>`));
+    };
+    gifts.forEach((g, i) => g.onclick = () => {
+      if (chosen) return; chosen = true; buzz(20); show(i); setText(t.s, 'هاي هديتج...');
+      later(() => {
+        setText(t.s, 'لا تزعلين... فتحت الباقي هم، كلهن إلج');
+        gifts.forEach((h, j) => { if (j !== i) later(() => show(j), 250 + (j > i ? j : j + 3) * 300); });
+        later(() => { won(); addNext('استلمتهن'); }, 2100);
+      }, 1500);
+    });
+  },
+  /* 6 · catch the hearts */
+  () => {
+    const t = head('سادس مرحلة', 'صيدي عشر قلوب', 'دوسي عليهن قبل لا يطيرن');
+    const p = el('div', 'play'); card.append(p);
+    const goal = 10, cols = ['#ff4d8d', '#ff7aa8', '#ffc2d4', '#e8215f', '#ffd27a'];
+    let n = 0;
+    const win = () => {
+      p.querySelectorAll('.fh').forEach(h => { const [x, y] = center(h); burst(x, y, 5); h.remove(); });
+      sparkle(); buzz([20, 40, 20, 40, 60]); won();
+      setText(t.h, 'صدتيهن كلهن'); setText(t.s, 'بس قلبي صدتيه من زمان');
+      p.style.opacity = 0;
+      later(() => { p.remove(); later(() => addNext('كملي'), 900); }, 500);
+    };
+    const spawn = () => {
+      if (n >= goal) return;
+      const b = el('button', 'fh', `<i>${hsvg()}</i>`);
+      b.setAttribute('aria-label', 'قلب');
+      b.style.cssText = `left:${rnd(4, 80)}%;--t:${rnd(3.6, 5.4)}s;--c:${pick(cols)}`;
+      b.addEventListener('pointerdown', e => {
+        e.preventDefault(); if (n >= goal) return;
+        n++; const [x, y] = center(b); burst(x, y, 12); chime(); buzz(10); b.remove();
+        setText(t.s, ar(n) + ' من ' + ar(goal));
+        if (n === goal) win();
+      });
+      b.addEventListener('animationend', e => { if (e.target === b) b.remove(); });
+      p.append(b);
+    };
+    spawn(); every(spawn, 620);
+  },
+  /* 7 · the most beautiful */
+  () => {
+    const t = head('سابع مرحلة', 'منو أحلى وحدة بالدنيا؟', 'اختاري الجواب الصح');
+    const o = el('div', 'opts', '<button class="btn" data-ok="1">إنتِ</button><button class="btn ghost" data-ok="0">وحدة ثانية</button><button class="btn" data-ok="1">إنتِ أكيد</button>');
+    card.append(o);
+    o.querySelectorAll('.btn').forEach(b => {
+      if (b.dataset.ok === '0') {
+        const kill = e => {
+          e.preventDefault(); if (b.classList.contains('gone')) return;
+          const [x, y] = center(b); burst(x, y, 16); bloop(); buzz([10, 30, 10]);
+          b.classList.add('gone'); setText(t.s, 'هذا غلط... وانمسح');
+          later(() => b.remove(), 500);
+        };
+        b.addEventListener('pointerdown', kill); b.addEventListener('click', kill);
+      } else b.onclick = () => {
+        o.remove(); rain(RM ? 8 : 26, true); sparkle(); buzz([20, 40, 20]); won();
+        setText(t.h, 'صح... ١٠٠ من ١٠٠'); setText(t.s, 'وعيونج أحلى شي شفته بحياتي');
+        later(() => addNext('اللي بعده'), 800);
+      };
+    });
+  },
+  /* 8 · her birthday (or our time) */
+  () => {
+    if (BIRTH) {
+      const bd = BIRTH, isToday = BDAY_TODAY();
+      const t = head('ثامن مرحلة', `${toAr(bd.getDate())} ${MONTHS[bd.getMonth()]} ${toAr(bd.getFullYear())}`, isToday ? 'كل عام وإنتِ أحلى شي بحياتي' : 'يوم صارت الدنيا أحلى... لأن إنتِ جيتي بيها');
+      t.h.style.wordSpacing = '.22em';
+      const c = el('div', 'ctr c5', ['سنة', 'يوم', 'ساعة', 'دقيقة', 'ثانية'].map(l => `<div><b>٠</b><span>${l}</span></div>`).join(''));
+      const cap = el('p', 'k', 'صارلج بالدنيا');
+      cap.style.margin = 'var(--gap) 0 -14px';
+      const pill = el('p', 'pill');
+      card.append(cap, c, pill);
+      const bs = [...c.querySelectorAll('b')];
+      const upd = () => {
+        const now = new Date();
+        let y = now.getFullYear() - bd.getFullYear();
+        let last = new Date(now.getFullYear(), bd.getMonth(), bd.getDate());
+        if (last > now) { y--; last = new Date(now.getFullYear() - 1, bd.getMonth(), bd.getDate()); }
+        const s = Math.floor((now - last) / 1000);
+        [y, Math.floor(s / 86400), Math.floor(s % 86400 / 3600), Math.floor(s % 3600 / 60), s % 60].forEach((x, i) => { bs[i].textContent = ar(x); });
+        let next = new Date(now.getFullYear(), bd.getMonth(), bd.getDate());
+        if (next < new Date(now.getFullYear(), now.getMonth(), now.getDate())) next = new Date(now.getFullYear() + 1, bd.getMonth(), bd.getDate());
+        const left = Math.round((next - new Date(now.getFullYear(), now.getMonth(), now.getDate())) / 86400000);
+        pill.textContent = left === 0 ? 'اليوم عيد ميلادج...\nكل عام وإنتِ بخير يا عمري' : left === 1 ? 'باجر عيد ميلادج' : `باقي ${ar(left)} يوم على عيد ميلادج`;
+      };
+      upd(); every(upd, 1000);
+      if (isToday) { rain(RM ? 8 : 30, true); sparkle(); }
+      later(() => { won(); addNext('وبعد؟'); }, 1400);
+      return;
+    }
+    const t = SINCE
+      ? head('ثامن مرحلة', 'صار إلنا سوا...', 'وكل ثانية بيهن تسوى عمر')
+      : head('ثامن مرحلة', 'تدرين شكد صارلي أفكر بيج اليوم؟', 'من الصبح لهسه... ولا ثانية غبتي عن بالي');
+    const labels = SINCE ? ['يوم', 'ساعة', 'دقيقة', 'ثانية'] : ['ساعة', 'دقيقة', 'ثانية'];
+    const c = el('div', 'ctr', labels.map(l => `<div><b>٠</b><span>${l}</span></div>`).join(''));
+    card.append(c);
+    const bs = [...c.querySelectorAll('b')];
+    const upd = () => {
+      const now = new Date(), from = SINCE || new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      let s = Math.max(0, Math.floor((now - from) / 1000));
+      const v = [Math.floor(s / 86400), Math.floor(s % 86400 / 3600), Math.floor(s % 3600 / 60), s % 60];
+      (SINCE ? v : v.slice(1)).forEach((x, i) => { bs[i].textContent = ar(x); });
+    };
+    upd(); every(upd, 1000);
+    later(() => { won(); addNext('وبعد؟'); }, 1400);
+  },
+  /* 9 · our story, page by page */
+  () => {
+    const t = head('تاسع مرحلة', 'عندي إلج سالفة', 'سالفتنا... من ' + toAr(C.startYear) + ' لهسه');
+    card.insertAdjacentHTML('beforeend', envHTML('♥'));
+    const env = $('.env', card); env.style.setProperty('--w', '220px');
+    const b = el('button', 'btn', 'فكّيها'), row = rowWith(b); card.append(row);
+    const pages = C.story.map(([h, x]) => ({ h: toAr(h), x: toAr(x) })).concat(C.poem.reduce((a, v, i) => (i % 2 ? a[a.length - 1].poem.push(v) : a.push({ h: 'وفي الختام', poem: [v] }), a), []));
+    const words = (s, k) => s.split(/\s+/).filter(Boolean).map(w => `<span class="w" style="--i:${k.n++}">${esc(w)}</span>`).join(' ');
+    const orn = `<svg class="orn" viewBox="0 0 100 90" aria-hidden="true"><path d="${HEART}"/></svg>`;
+    const book = () => {
+      const bk = el('div', 'book fade', `<div class="bt"><span class="ct"></span><span class="dots">${pages.map(() => '<i></i>').join('')}</span></div><div class="pg" aria-live="polite"></div><div class="nav"><button class="btn ghost" id="pv">رجعي</button><button class="btn" id="nx">كملي</button></div>`);
+      card.append(bk);
+      const ct = $('.ct', bk), pg = $('.pg', bk), pv = $('#pv', bk), nx = $('#nx', bk), dots = [...bk.querySelectorAll('.dots i')];
+      let i = 0;
+      const show = () => {
+        const p = pages[i], k = { n: 0 };
+        ct.textContent = p.h;
+        dots.forEach((d, j) => d.classList.toggle('on', j <= i));
+        pg.classList.remove('all');
+        pg.innerHTML = p.poem
+          ? p.poem.map(v => `<div class="verse">${v.map(l => `<p>${words(l, k)}</p>`).join('')}</div>`).join(orn) + (C.him && i === pages.length - 1 ? `<span class="sig">— ${esc(C.him)}</span>` : '')
+          : `<p>${words(p.x, k)}</p>`;
+        pv.hidden = i === 0;
+        nx.textContent = i === pages.length - 1 ? 'حفظتها بقلبي' : 'كملي';
+        stage.scrollTop = 0;
+      };
+      pg.onclick = () => pg.classList.add('all');
+      pv.onclick = () => { if (i > 0) { i--; show(); chime(); } };
+      nx.onclick = () => {
+        if (i < pages.length - 1) { i++; show(); chime(); buzz(8); return; }
+        tap(nx, 30); sparkle(); won(); go(10);
+      };
+      show();
+    };
+    const open = () => {
+      if (env.classList.contains('open')) return;
+      env.classList.add('open'); b.disabled = true; row.classList.remove('fade'); row.style.opacity = 0; sparkle(); buzz(20);
+      later(() => { env.remove(); row.remove(); setText(t.h, 'حكايتنا'); setText(t.s, 'اقريها على راحتج يا ' + (HER || 'حلوة')); book(); }, 1100);
+    };
+    b.onclick = open; env.onclick = open;
+  },
+  /* 10 · forever */
+  () => {
+    const t = head('آخر مرحلة', 'تبقين وياي العمر كله؟', 'بعد كل هالسنين... هذا أهم سؤال');
+    const row = el('div', 'row', '<button class="btn" id="yes">إي</button><button class="btn ghost" id="no">لا</button>');
+    card.append(row);
+    const yes = $('#yes'), no = $('#no'); let turned = false;
+    const fin = b => { if (busy) return; const [x, y] = center(b); burst(x, y, 60, { big: 1 }); won(); finale(); };
+    yes.onclick = () => fin(yes);
+    no.addEventListener('click', e => {
+      e.preventDefault();
+      if (turned) return fin(no);
+      turned = true; const [x, y] = center(no); burst(x, y, 22); sparkle(); buzz(20);
+      no.className = 'btn'; no.textContent = 'إي والله';
+      setText(t.s, 'حتى «لا» صارت «إي»... لأن ماكو غيره');
+    });
+  }
+];
+
+/* ---------- finale ---------- */
+function finale() {
+  clean(); busy = true; cur = 11; prog();
+  card.classList.add('out'); $('#bar').style.opacity = 0; $('#dim').style.opacity = 1;
+  const days = SINCE ? Math.max(0, Math.floor((Date.now() - SINCE) / 86400000)) : 0;
+  const him = C.him || 'آني', her = HER || 'إنتِ';
+  setTimeout(() => {
+    card.style.visibility = 'hidden';
+    const e = $('#end'); e.hidden = false;
+    e.innerHTML =
+      (C.photo
+        ? `<figure class="pol pop"><img src="${esc(C.photo)}" alt="إحنا"><figcaption>إحنا</figcaption></figure>`
+        : `<svg class="emb pop" viewBox="0 0 170 104" aria-hidden="true"><path d="${HEART}" fill="#ff4d8d" transform="translate(6 10) scale(.92)"/><path d="${HEART}" fill="none" stroke="#fff" stroke-width="6" transform="translate(66 4) scale(.92)"/></svg>`) +
+      `<div class="big pop">أحبّج</div>` +
+      `<div class="nm pop">${esc(him)} <span>♥</span> ${esc(her)}</div>` +
+      `<div class="ln pop">${fmt(SINCE ? 'صار إلنا ' + ar(days) + ' يوم... والعمر كله جاي' : 'من ' + toAr(C.startYear) + ' لـ ' + toAr(C.backYear) + '... ومكانج بقلبي ما تغيّر')}</div>` +
+      `<div class="hint pop">دوسي على السما وطلعي ألعاب نارية</div>` +
+      `<button class="btn ghost pop" id="again">نرجع من الأول؟</button>`;
+    fireworks(true); sparkle(); buzz([60, 80, 60, 80, 140]); rain(RM ? 10 : 30);
+    [...e.querySelectorAll('.pop')].forEach((p, i) => setTimeout(() => p.classList.add('in'), [500, 1400, 2400, 3300, 6500, 8000][i] || 8000));
+    $('#again').onclick = () => {
+      fireworks(false); e.hidden = true; e.innerHTML = '';
+      $('#dim').style.opacity = 0; $('#bar').style.opacity = 1; card.style.visibility = '';
+      busy = false; go(0);
+    };
+  }, 450);
+}
+addEventListener('pointerdown', e => {
+  if (cur !== 11 || e.target.closest('button')) return;
+  launch(e.clientX, Math.min(e.clientY, H * .7), Math.random() < .35 ? 'heart' : null); buzz(10);
+});
+
+/* ---------- start (and keep the stage across reloads) ---------- */
+const hot = window.claude && window.claude.hot;
+if (hot && hot.snapshot) hot.snapshot(() => ({ step: Math.min(Math.max(cur, 0), 10) }));
+const start = d => go(Math.max(0, Math.min(10, (d && d.step) | 0)), true);
+if (hot && hot.ready) hot.ready(start); else start(hot && hot.data || {});
+}
+</script>
+</body>
+</html>
