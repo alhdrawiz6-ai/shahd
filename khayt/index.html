@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>خيطٌ لا ينقطع</title>
+<meta name="description" content="إلى شهد… من كرّار">
+<meta name="theme-color" content="#0a080b">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://alhdrawiz6-ai.github.io/shahd/khayt/">
+<meta property="og:title" content="خيطٌ لا ينقطع">
+<meta property="og:description" content="إلى شهد… من كرّار">
+<meta property="og:image" content="https://alhdrawiz6-ai.github.io/shahd/khayt/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@700&family=Markazi+Text:wght@400;500;600&family=Noto+Kufi+Arabic:wght@200;300&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a080b; --ink:#f2ebe8; --ink2:rgba(242,235,232,.68); --ink3:rgba(242,235,232,.42); --red:#e8283f;
+  --serif:"Markazi Text",Amiri,serif; --poem:Amiri,serif; --kufi:"Noto Kufi Arabic",system-ui,sans-serif; --ruqaa:"Aref Ruqaa",Amiri,serif;
+  --col:min(calc(100vw - 96px),540px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--ink);overscroll-behavior:none;touch-action:none;
+  -webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{font-family:var(--serif);background:radial-gradient(120% 85% at 50% 46%,#150e12 0%,var(--bg) 58%,#050405 100%)}
+#cv{position:fixed;inset:0;width:100%;height:100%;display:block}
+#world{position:fixed;inset:0;pointer-events:none;overflow:hidden;opacity:0;transition:opacity .9s ease}
+.p{position:absolute;top:0;left:50%;width:var(--col);text-align:center;opacity:0;visibility:hidden;will-change:transform,opacity;transform:translate3d(-50%,-9999px,0)}
+.k{display:block;font:300 13px/1.8 var(--kufi);color:var(--ink3)}
+.yr{display:block;font:200 clamp(52px,15vw,76px)/1.1 var(--kufi);color:var(--ink)}
+.t{display:block;font:500 clamp(26px,7.4vw,34px)/1.5 var(--serif);text-wrap:balance}
+.lg{display:block;font:600 clamp(36px,10.4vw,52px)/1.3 var(--serif);text-wrap:balance}
+.sm{display:block;font:400 clamp(21px,6vw,26px)/1.65 var(--serif);color:var(--ink2);text-wrap:balance}
+.k+.t,.k+.lg,.k+.yr{margin-top:6px}
+.yr+.t,.yr+.lg,.yr+.sm{margin-top:8px}
+.t+.sm,.lg+.sm,.t+.lg,.lg+.t,.sm+.sm{margin-top:14px}
+.v{font:400 clamp(20px,5.8vw,27px)/2.05 var(--poem)}
+.v b{display:block;font-weight:400}
+.v b+b{margin-top:2px}
+.sig{display:block;margin-top:20px;font:700 25px/1.4 var(--ruqaa);color:var(--ink2)}
+.mem{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:24px}
+.mem span{font:400 20px/1 var(--serif);color:var(--ink2);padding:8px 15px 11px;border:1px solid rgba(242,235,232,.2);border-radius:999px;transition:opacity .6s ease}
+.mem span.gone{opacity:0}
+.names{display:block;margin:0 auto;width:100%;overflow:visible;
+  clip-path:inset(-20% 0 -20% 100%);-webkit-clip-path:inset(-20% 0 -20% 100%);
+  transition:clip-path 2.8s cubic-bezier(.45,0,.2,1),-webkit-clip-path 2.8s cubic-bezier(.45,0,.2,1)}
+.names.on{clip-path:inset(-20% 0 -20% 0);-webkit-clip-path:inset(-20% 0 -20% 0)}
+.names text{font-family:var(--ruqaa);font-weight:700;font-size:60px;fill:rgba(242,235,232,0);stroke:var(--red);stroke-width:1.3;stroke-dasharray:5 3;transition:fill 1.8s ease 2.3s}
+.names.on text{fill:rgba(242,235,232,.95)}
+.btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:30px;pointer-events:auto}
+.btn{font:600 21px/1 var(--serif);min-height:50px;padding:0 24px 4px;border-radius:999px;border:1px solid rgba(242,235,232,.3);
+  background:transparent;color:var(--ink);cursor:pointer;touch-action:manipulation;transition:transform .15s ease}
+.btn.pr{background:var(--red);border-color:var(--red);color:#fff}
+.btn:active{transform:scale(.96)}
+.btn:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+html{cursor:grab}
+html.grabbing{cursor:grabbing}
+.btn,#mute{cursor:pointer}
+/* ظهور الكلام كلمةً كلمة */
+.w{display:inline-block}
+.w,.u{opacity:0;filter:blur(7px);transform:translate3d(0,.32em,0);
+  transition:opacity 1s cubic-bezier(.22,.7,.2,1) var(--d,0ms),filter 1s cubic-bezier(.22,.7,.2,1) var(--d,0ms),transform 1.25s cubic-bezier(.16,.84,.2,1) var(--d,0ms)}
+.in .w,.in .u{opacity:1;filter:none;transform:none}
+@media (prefers-reduced-motion:reduce){.w,.u{opacity:1;filter:none;transform:none;transition:none}}
+/* خطّ الزمن: من ٢٠١٩ إلى ٢٠٢٦ */
+#tl{position:fixed;top:calc(env(safe-area-inset-top) + 25px);left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:10px;
+  font:200 11px/1 var(--kufi);color:var(--ink3);z-index:3;opacity:0;transition:opacity 1.2s ease;pointer-events:none}
+#tl span{transition:color 1.2s ease}
+#tl span.on{color:var(--ink)}
+#tl i{position:relative;display:block;width:clamp(84px,26vw,150px);height:1px;background:rgba(242,235,232,.13)}
+#tl b{position:absolute;inset:0;background:rgba(232,40,63,.75);transform-origin:right center;transform:scaleX(0)}
+#tl u{position:absolute;top:-2px;right:-2.5px;width:5px;height:5px;border-radius:50%;background:#ffe3df;box-shadow:0 0 6px 2px rgba(232,40,63,.75)}
+#grain{position:fixed;inset:0;pointer-events:none;z-index:2;background-size:128px 128px}
+#hint .h2{font-size:11px;opacity:.7;margin-top:-6px}
+#mute{position:fixed;top:calc(env(safe-area-inset-top) + 8px);left:8px;width:44px;height:44px;border:0;background:transparent;color:var(--ink3);
+  z-index:4;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity 1s;cursor:pointer}
+#mute.on{opacity:1;pointer-events:auto}
+#mute .x{display:none}
+#mute.off .x{display:inline}
+#mute.off .w{display:none}
+#hint{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 22px);transform:translateX(-50%);font:300 13px/1 var(--kufi);color:var(--ink3);
+  opacity:0;transition:opacity .7s;display:flex;flex-direction:column;align-items:center;gap:12px;pointer-events:none;z-index:3}
+#hint.on{opacity:1}
+#hint i{width:1px;height:30px;background:linear-gradient(to top,rgba(242,235,232,0),var(--ink3));animation:hint 1.9s ease-in-out infinite}
+@keyframes hint{0%{transform:translateY(12px);opacity:0}40%{opacity:1}100%{transform:translateY(-12px);opacity:0}}
+@media (prefers-reduced-motion:reduce){#hint i{animation:none}}
+</style>
+</head>
+<body>
+<canvas id="cv" aria-hidden="true"></canvas>
+<main id="world"></main>
+<div id="grain" aria-hidden="true"></div>
+<div id="tl" aria-hidden="true"><span>٢٠١٩</span><i><b></b><u></u></i><span id="tl26">٢٠٢٦</span></div>
+<button id="mute" type="button" aria-label="الصوت">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z"/>
+    <path class="w" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.6a7.6 7.6 0 0 1 0 10.8"/>
+    <path class="x" d="M16 9.5l5 5M21 9.5l-5 5"/>
+  </svg>
+</button>
+<div id="hint" aria-hidden="true"><i></i><span>اسحبي للأعلى</span><span class="h2">أو المسي الشاشة</span></div>
+<noscript><p style="padding:40px;text-align:center;font-size:20px">افتحي الرابط في المتصفح لتظهر الحكاية.</p></noscript>
+<script>
+(() => {
+'use strict';
+const $ = s => document.querySelector(s);
+const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
+const lerp = (a, b, t) => a + (b - a) * t;
+const sstep = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+const eio = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const vib = p => { try { navigator.vibrate && navigator.vibrate(p); } catch (e) {} };
+// لمسة اهتزاز خفيفة: أندرويد مباشرة، وآيفون (iOS 18+) عبر مفتاح مخفي مع رفع الإصبع
+let hapAt = -1e9;
+function iosHaptic() {
+  try {
+    const l = document.createElement('label'); l.setAttribute('aria-hidden', 'true'); l.style.display = 'none';
+    const i = document.createElement('input'); i.type = 'checkbox'; i.setAttribute('switch', ''); l.appendChild(i);
+    document.head.appendChild(l); l.click(); l.remove();
+  } catch (e) {}
+}
+const tick = (p = 8, win = 450) => { if (navigator.vibrate) vib(p); else hapAt = performance.now() + win; };
+const tickNow = () => { if (navigator.vibrate) vib(8); else iosHaptic(); };
+addEventListener('touchend', () => { if (performance.now() < hapAt) { hapAt = -1e9; iosHaptic(); } }, { passive: true });
+
+/* ======================= النصوص ======================= */
+const HER = 'شهد', HIM = 'كرّار';
+const POEM1 = [
+  ['سِتٌّ مَضَيْنَ وَلَمْ أَزَلْ أَهْوَاكِ', 'وَالقَلْبُ مَا عَرَفَ الطَّرِيقَ سِوَاكِ'],
+  ['مَا غِبْتِ عَنْ قَلْبِي وَلَا عَنْ خَاطِرِي', 'يَوْمًا، وَكُلُّ اللَّيْلِ كَانَ رُؤَاكِ'],
+  ['قُلْتِ: امْحُ مَا بَيْنِي وَبَيْنَكَ كُلَّهُ', 'فَمَحَوْتُ كُلَّ الدَّرْبِ غَيْرَ هَوَاكِ'],
+  ['لَمْ يَبْقَ لِي أَثَرٌ إِلَيْكِ، وَإِنَّمَا', 'أَبْقَى الإِلَهُ الخَيْطَ فِي يُمْنَاكِ'],
+  ['وَمَشَيْتِ خَلْفَ الخَيْطِ رَغْمَ خَفَائِهِ', 'حَتَّى وَجَدْتِ القَلْبَ عِنْدَ خُطَاكِ'],
+  ['لَوْ أَنَّنِي أُعْطِيكِ عُمْرِي كُلَّهُ', 'مَا كَانَ يُوفِي سَاعَةً لِلُقَاكِ'],
+  ['عُمْرِي الَّذِي قَدْ ضَاعَ بَعْدَكِ لَمْ يَكُنْ', 'عُمْرًا، وَكُلُّ العُمْرِ يَوْمَ أَرَاكِ']
+];
+const POEM2 = [
+  ['خُذِي بِيَدِي، فَإِنَّ الخَيْطَ يَمْضِي', 'إِلَى عُمْرٍ تُضِيءُ بِهِ مُنَانَا'],
+  ['تَشَابَكَ بِالسِّنِينَ وَمَا تَهَاوَى', 'إِلَى أَنْ ضَمَّ فِي دَرْبٍ خُطَانَا'],
+  ['سَأُمْسِكُ خَيْطَنَا مَا دُمْتُ حَيًّا', 'وَلَوْ جَارَ الزَّمَانُ عَلَى هَوَانَا'],
+  ['فَأَنْتِ البَدْءُ، أَنْتِ الخَيْطُ، أَنْتِ', 'مَرَاسِي العُمْرِ إِذْ ضَمَّتْ يَدَانَا']
+];
+const verse = (v, extra = '') => `<div class="v"><b>${v[0]}</b><b>${v[1]}</b></div>${extra}`;
+
+const S = [];
+const add = o => S.push(Object.assign({ gap: 1, type: 'n', parts: [] }, o));
+
+add({ id: 'start', type: 'c', gap: 0, gate: 'start', cp: [[-0.9, 1], [-0.13, 1], [0, 0]],
+  top: `<span class="k">إلى ${HER}</span><span class="lg">خيطٌ لا ينقطع</span>`,
+  bot: `<span class="sm">المسي الخيط لنبدأ</span><span class="k" style="margin-top:6px">والصوتُ يزيدها جمالاً</span>` });
+add({ id: 'l1', n: 4, html: `<span class="k">في حكايةٍ قديمة، يقولون:</span><span class="t">بين كلِّ قلبينِ كُتبَ لهما اللقاء…<br>خيطٌ أحمرُ لا يُرى.</span>` });
+add({ id: 'l2', n: 3, html: `<span class="t">قد يطول… وقد يتشابك،</span><span class="lg">لكنّه لا ينقطع.</span>` });
+add({ id: 'y2019', n: 2, ch: 1, type: 'c',
+  top: `<span class="yr">٢٠١٩</span>`,
+  bot: `<span class="t">هنا بدأ كلُّ شيء.</span><span class="sm">قلبانِ… لم يعرفا بعدُ<br>أنّ بينهما خيطاً.</span>` });
+add({ id: 'sep', n: 1, ch: 1, type: 'c', cp: [[-0.11, 'p'], [0, 0], [0.42, 0]],
+  top: `<span class="k">آخرُ ٢٠١٩</span><span class="t">ثمّ افترق الطريقان.</span><span class="sm">ابتعدتِ… وطال الخيطُ بيننا<br>حتى كاد لا يُرى.</span>` });
+add({ id: 'del', n: 0, ch: 1, html: `<span class="k">قلتِ لي:</span><span class="t">احذفْ كلَّ ما يخصُّني.</span>
+  <div class="mem"><span>صورُنا</span><span>رسائلُنا</span><span>رقمُكِ</span><span>أغنيتُنا</span><span>اسمُكِ في هاتفي</span><span>آخرُ محادثة</span></div>` });
+add({ id: 'gone', n: -3, html: `<span class="lg">فحذفتُ كلَّ شيء…</span><span class="sm">حتى لم يبقَ لي أثرٌ واحدٌ<br>يدلُّني عليكِ.</span>` });
+add({ id: 'heart', n: -1, html: `<span class="t">لكنّ قلبي…</span><span class="lg">لم يحذفْكِ.</span>` });
+const YEARS = [
+  ['٢٠٢٠', 'تعلّمتُ أن أشتاقَ بصمت.'],
+  ['٢٠٢١', 'كنتُ أبحثُ عنكِ<br>في وجوهٍ لا تشبهُكِ.'],
+  ['٢٠٢٢', 'تغيّر كلُّ شيءٍ حولي…<br>إلّا مكانَكِ في قلبي.'],
+  ['٢٠٢٣', 'لم أنسَكِ يوماً…<br>ولا لحظةً واحدة.'],
+  ['٢٠٢٤', 'كان الخيطُ رفيعاً جداً…<br>لكنّه لم ينقطع.'],
+  ['٢٠٢٥', 'ولم أكن أعلمُ أنّكِ…<br>تُمسكين طرفَه الآخر.']
+];
+const YN = [0, 1, 2, 3, 4, 3];
+YEARS.forEach((y, i) => add({ id: 'yr' + i, year: 1, n: YN[i], ch: i === 0 ? 1 : 0, html: `<span class="yr">${y[0]}</span><span class="t">${y[1]}</span>` }));
+add({ id: 'her', n: 4, ch: 1, html: `<span class="k">أمّا أنتِ،</span><span class="lg">فلم تُفلتي الخيط.</span><span class="sm">خيطٌ بسيطٌ لا يكاد يُرى…<br>بقيتِ تُمسكينه، وتبحثين.</span>` });
+add({ id: 'hold', n: 5, type: 'c', gate: 'hold', cp: [[-0.3, 0], [0, 0]],
+  top: `<span class="k">طرفُ الخيط في يدكِ</span><span class="t">أمسكيه… ولا تُفلتيه.</span>`,
+  bot: `<span class="sm" id="holdHint">ضعي إصبعكِ على الشاشة<br>وأبقيه</span>` });
+add({ id: 'reunion', gap: 2.4, type: 'c', cp: [[0, 0], [0.11, 'n']],
+  top: `<span class="yr">٢٠٢٦</span>`,
+  bot: `<span class="lg">حتى وجدتِني.</span>` });
+add({ id: 'ah', n: 4, html: `<span class="k">آهٍ من تلك الأيام…</span><span class="t">لو أعطيتُكِ عمري كلَّه<br>ما كفى؛</span><span class="sm">فالذي في داخلي لكِ…<br>أكبرُ من أن يُوصَف.</span>` });
+add({ id: 'p1', n: 2, ch: 1, html: `<span class="k">قصيدة</span><span class="lg">خيطٌ لا ينقطع</span><span class="sm">من ${HIM}… إلى ${HER}</span>` });
+const P1N = [4, 3, 2, 1, 2, 3, 4];
+POEM1.forEach((v, i) => add({ id: 'a' + i, n: P1N[i], html: verse(v, i === POEM1.length - 1 ? `<span class="sig">${HIM}</span>` : '') }));
+add({ id: 'knot', n: 5, ch: 1, type: 'c', gate: 'knot', cp: [[-0.3, 0], [0.3, 0]],
+  top: `<span class="k">بقي شيءٌ أخير…</span><span class="t">اربطي الخيطَ عُقدةً<br>لا تنحلّ.</span>`,
+  bot: `<span class="sm" id="knotHint">ارسمي بإصبعكِ<br>دائرةً حولنا</span>` });
+add({ id: 'p2', n: 4, ch: 1, html: `<span class="k">قصيدة</span><span class="lg">عهد</span>` });
+const P2N = [5, 4, 6, 7];
+POEM2.forEach((v, i) => add({ id: 'b' + i, n: P2N[i], html: verse(v) }));
+add({ id: 'names', n: 4, ch: 1, type: 'c', cp: [[-0.3, 0], [0.3, 0]],
+  mid: `<svg class="names" id="names" viewBox="0 0 340 100" aria-label="${HIM} و${HER}"><text id="nmA" x="262" y="68" text-anchor="middle">${HIM}</text><text id="nmB" x="78" y="68" text-anchor="middle">${HER}</text></svg>`,
+  bot: `<span class="sm">خيطٌ واحد…<br>من ٢٠١٩ إلى آخر العمر.</span>` });
+add({ id: 'end', n: 7, html: `<span class="lg">أُحبُّكِ يا ${HER}.</span><span class="sm">وسأبقى مُمسكاً بطرفِ الخيط…<br>ما حييت.</span>
+  <div class="btns"><button class="btn pr" type="button" id="keep">احتفظي بها</button><button class="btn" type="button" id="again">من البداية</button></div>
+  <span class="sig">${HIM}</span>` });
+
+const IDX = id => S.findIndex(s => s.id === id);
+const iL1 = IDX('l1'), i19 = IDX('y2019'), iSep = IDX('sep'), iDel = IDX('del'), iHer = IDX('her'), iHold = IDX('hold'),
+  iReu = IDX('reunion'), iKnot = IDX('knot'), iNames = IDX('names'), iEnd = IDX('end');
+
+/* ======================= DOM ======================= */
+// تقسيم الكلام إلى كلمات (والسنة إلى أرقام) لتظهر واحدةً بعد الأخرى
+function prepReveal(el) {
+  let t = 120;
+  const unit = (txt, step) => { const w = document.createElement('span'); w.className = 'w'; w.textContent = txt; w.style.setProperty('--d', t + 'ms'); t += step; return w; };
+  const words = (node, step) => {
+    const tw = document.createTreeWalker(node, NodeFilter.SHOW_TEXT), list = [];
+    while (tw.nextNode()) list.push(tw.currentNode);
+    for (const tn of list) {
+      const frag = document.createDocumentFragment();
+      for (const tok of tn.nodeValue.split(/(\s+)/)) {
+        if (!tok) continue;
+        frag.appendChild(/^\s+$/.test(tok) ? document.createTextNode(tok) : unit(tok, step));
+      }
+      tn.parentNode.replaceChild(frag, tn);
+    }
+  };
+  for (const c of [...el.children]) {
+    if (c instanceof SVGElement) continue;
+    if (c.matches('.mem,.btns,.sig')) { c.classList.add('u'); c.style.setProperty('--d', (t + 80) + 'ms'); t += 320; continue; }
+    if (c.classList.contains('yr')) { const s = c.textContent; c.textContent = ''; c.style.direction = 'ltr'; for (const ch of s) c.appendChild(unit(ch, 110)); t += 140; continue; }
+    if (c.classList.contains('v')) { for (const b of c.children) { words(b, 105); t += 260; } continue; }
+    words(c, 62); t += 170;
+  }
+}
+const cv = $('#cv'), ctx = cv.getContext('2d'), world = $('#world');
+const PARTS = [];
+for (const s of S) {
+  const mk = (html, anchor) => {
+    if (!html) return;
+    const el = document.createElement('div'); el.className = 'p'; el.innerHTML = html; prepReveal(el); world.appendChild(el);
+    const p = { el, s, anchor, h: 0, ly: null, lo: -1 }; s.parts.push(p); PARTS.push(p);
+  };
+  if (s.type === 'c') { mk(s.top, 'top'); mk(s.mid, 'mid'); mk(s.bot, 'bot'); } else mk(s.html, 'mid');
+}
+
+/* ======================= الحالة ======================= */
+let W = 0, H = 0, DPR = 1, CX = 0, OFF = 0, G = 90;
+let CP = [], LOOPS = [];
+let posC = 0, vel = 0, cur = 0, mode = 'spring', settled = false, glide = null;
+let started = false, revealY = 0, revealAnim = null, lit = 0, litTarget = 0;
+const solved = { start: false, hold: false, knot: false };
+const seen = new Set();
+let drag = null, wheelAcc = 0, wheelLock = 0;
+const plucks = [], pulses = [], blooms = [], parts = [];
+const hold = { on: false, p: 0, x: 0, y: 0, lastPulse: 0, pull: 0 };
+const knot = { on: false, pts: [], sum: 0, lastA: null, done: false, morph: null, heart: null, fade: null, lastNote: 0, len: 0, since: 0 };
+let heartS = 4, hbNext = 0, posterBlob = null, hintTimer = 0, memDone = false, startT = 0;
+let T = 0, READY = false, nav = 0, lastAct = 0, tlW = 120, tlP = -1;
+// الخيط يتبع الإصبع: نقطة الإمساك في العالم + قوّة السحب
+const grab = { on: false, x: 0, wy: 0, k: 0, kt: 0, R: 125, dmax: 70 };
+const touch = { on: false, x: 0, y: 0, a: 0 };
+const ripples = [], sparks = [];
+const MOTES = Array.from({ length: 22 }, () => ({ x: Math.random(), y: Math.random(), z: 0.2 + Math.random() * 0.55, r: 0.5 + Math.random() * 1.1, a: 0.04 + Math.random() * 0.09, ph: Math.random() * 6.28 }));
+
+/* ======================= التخطيط ======================= */
+function layout() {
+  W = innerWidth; H = innerHeight; DPR = Math.min(window.devicePixelRatio || 1, 2);
+  cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR); ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  CX = W / 2; const col = Math.min(W - 96, 540); OFF = Math.min(W / 2 - 22, col / 2 + 40);
+  G = Math.round(clamp(H * 0.13, 80, 120));
+  let y = 0; for (const s of S) { y += s.gap * H; s.y = y; }
+  for (const p of PARTS) { p.h = p.el.offsetHeight; p.ly = null; }
+  buildCP(); buildLoops();
+  heartS = Math.min(W * 0.42 / 32, (2 * G - 26) / 29, 5.2);
+  if (knot.done) knot.heart = heartPts(120, CX, S[iKnot].y, heartS);
+  if (mode !== 'glide') { posC = S[cur].y; vel = 0; }
+  if (!started) revealY = S[0].y;
+  fitNames();
+  tlW = $('#tl i').offsetWidth || 120; tlP = -1;
+}
+function buildCP() {
+  CP = []; let lane = 1;
+  CP.push({ y: -4 * H, x: CX + OFF });
+  for (const s of S) {
+    const list = s.cp || (s.type === 'c' ? [[-0.11, 'p'], [0, 0], [0.11, 'n']] : [[0, 'n']]);
+    for (const [dy, l] of list) {
+      let L;
+      if (l === 'p') L = lane; else if (l === 'n') { lane = -lane; L = lane; } else { L = l; if (l !== 0) lane = l; }
+      CP.push({ y: s.y + dy * H, x: CX + L * OFF });
+    }
+  }
+  CP.push({ y: S[S.length - 1].y + 5 * H, x: CX + OFF });
+  CP.sort((a, b) => a.y - b.y);
+}
+function buildLoops() {
+  LOOPS = []; let d = 1;
+  S.forEach((s, i) => { if (s.year && S[i + 1] && S[i + 1].year) { LOOPS.push({ y: (s.y + S[i + 1].y) / 2, r: 13, d }); d = -d; } });
+}
+function baseX(y) {
+  let lo = 0, hi = CP.length - 1;
+  if (y <= CP[0].y) return CP[0].x; if (y >= CP[hi].y) return CP[hi].x;
+  while (hi - lo > 1) { const m = (lo + hi) >> 1; if (CP[m].y <= y) lo = m; else hi = m; }
+  const a = CP[lo], b = CP[hi], span = b.y - a.y, t = (y - a.y) / span;
+  const s = span > 0.4 * H ? sstep(0.28, 0.72, t) : sstep(0, 1, t);
+  return a.x + (b.x - a.x) * s;
+}
+function tension(y) {
+  if (!S[iHold]) return 1;
+  const a = S[iHold].y, b = S[iReu].y;
+  return (y > a && y < b) ? lerp(1, 0.15, Math.sin(Math.PI * (y - a) / (b - a))) : 1;
+}
+function TX(y) {
+  let x = baseX(y);
+  if (!RM) x += (Math.sin(y * 0.011 + T * 0.8) * 2.2 + Math.sin(y * 0.027 - T * 1.3) * 1.1) * tension(y);
+  if (grab.k > 0.001) { const g = (y - grab.wy) / grab.R; if (g > -3 && g < 3) x += clamp(grab.x - x, -grab.dmax, grab.dmax) * grab.k * Math.exp(-g * g); }
+  for (const p of plucks) {
+    const age = T - p.t0; if (age < 0) continue;
+    const dy = (y - p.y) / (p.w || 80); if (dy > 3 || dy < -3) continue;
+    x += p.c ? p.amp * Math.exp(-dy * dy) * Math.cos(13 * age) * Math.exp(-age * 3.1)
+             : p.amp * Math.exp(-dy * dy) * Math.sin(17 * age) * Math.exp(-age * 2.6);
+  }
+  return x;
+}
+function alphaAt(y) {
+  const yS = S[iSep].y, yD = S[iDel].y, yR = S[iReu].y;
+  let a = y < yS ? 1 : y < yD ? lerp(1, 0.17, sstep(yS, yD, y)) : y < yR ? 0.15 : 1;
+  return a + (1 - a) * lit;
+}
+
+/* ======================= الأصوات ======================= */
+let AC = null, master = null, bus = null, muted = false;
+const KS = new Map();
+const D4 = 293.66, BAYATI = [0, 1.5, 3, 5, 7, 8, 10];
+const deg = i => { const o = Math.floor(i / 7), k = ((i % 7) + 7) % 7; return D4 * Math.pow(2, (BAYATI[k] + 12 * o) / 12); };
+function audioInit() {
+  if (AC) return;
+  try {
+    AC = new (window.AudioContext || window.webkitAudioContext)();
+    try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
+    master = AC.createGain(); master.gain.value = 0; master.connect(AC.destination);
+    master.gain.setTargetAtTime(0.9, AC.currentTime, 0.6);
+    const conv = AC.createConvolver(); conv.buffer = impulse(3.2);
+    const wet = AC.createGain(); wet.gain.value = 0.42; conv.connect(wet).connect(master);
+    const dry = AC.createGain(); dry.gain.value = 0.75; dry.connect(master);
+    bus = AC.createGain(); bus.connect(dry); bus.connect(conv);
+    drone();
+  } catch (e) { AC = null; }
+}
+function impulse(sec) {
+  const sr = AC.sampleRate, len = (sr * sec) | 0, b = AC.createBuffer(2, len, sr);
+  for (let c = 0; c < 2; c++) { const d = b.getChannelData(c); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.6); }
+  return b;
+}
+function ksBuf(f) {
+  const key = Math.round(f * 10); if (KS.has(key)) return KS.get(key);
+  const sr = AC.sampleRate, dur = 2.8, len = (sr * dur) | 0, N = Math.max(2, Math.round(sr / f));
+  const b = AC.createBuffer(1, len, sr), d = b.getChannelData(0), ring = new Float32Array(N);
+  let last = 0; for (let i = 0; i < N; i++) { last = last * 0.5 + (Math.random() * 2 - 1) * 0.5; ring[i] = last; }
+  const rho = Math.pow(0.22, 1 / f); let p = 0;
+  for (let i = 0; i < len; i++) { const a = ring[p], c = ring[(p + 1) % N]; d[i] = a; ring[p] = (a + c) * 0.5 * rho; p = (p + 1) % N; }
+  const fl = (sr * 0.4) | 0; for (let i = 0; i < fl; i++) d[len - 1 - i] *= i / fl;
+  KS.set(key, b); return b;
+}
+function pluck(f, v = 0.32, when = 0) {
+  if (!AC || muted) return;
+  const s = AC.createBufferSource(); s.buffer = ksBuf(f);
+  const lp = AC.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 2600;
+  const g = AC.createGain(); g.gain.value = v;
+  s.connect(lp).connect(g).connect(bus); s.start(AC.currentTime + when);
+}
+function note(i, v) { pluck(deg(i), v); }
+function chord(list, v = 0.28, gap = 0.07) { list.forEach((i, k) => pluck(deg(i), v, k * gap)); }
+function drone() {
+  const g = AC.createGain(); g.gain.value = 0; g.connect(bus);
+  const lp = AC.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 420; lp.connect(g);
+  [[73.42, 'sine', 1], [110, 'triangle', 0.35], [146.83, 'sine', 0.25]].forEach(([f, type, a]) => {
+    const o = AC.createOscillator(); o.type = type; o.frequency.value = f; o.detune.value = (Math.random() - .5) * 6;
+    const og = AC.createGain(); og.gain.value = a; o.connect(og).connect(lp); o.start();
+  });
+  const lfo = AC.createOscillator(), lg = AC.createGain(); lfo.frequency.value = 0.09; lg.gain.value = 0.012; lfo.connect(lg).connect(g.gain); lfo.start();
+  g.gain.setTargetAtTime(0.04, AC.currentTime + 0.5, 2.5);
+}
+function whoosh(dur) {
+  if (!AC || muted) return;
+  const len = (AC.sampleRate * dur) | 0, b = AC.createBuffer(1, len, AC.sampleRate), d = b.getChannelData(0);
+  for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+  const s = AC.createBufferSource(); s.buffer = b;
+  const bp = AC.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = 1.4;
+  const t0 = AC.currentTime; bp.frequency.setValueAtTime(260, t0); bp.frequency.exponentialRampToValueAtTime(1500, t0 + dur * 0.85);
+  const g = AC.createGain(); g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(0.09, t0 + dur * 0.7); g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+  s.connect(bp).connect(g).connect(bus); s.start();
+}
+let NB = null;
+function noiseBuf() {
+  if (NB) return NB; const len = AC.sampleRate | 0; NB = AC.createBuffer(1, len, AC.sampleRate);
+  const d = NB.getChannelData(0); for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1; return NB;
+}
+// نَفَسٌ هوائي قصير مع كل انتقال
+function swish(dir = 1) {
+  if (!AC || muted) return;
+  const s = AC.createBufferSource(); s.buffer = noiseBuf();
+  const bp = AC.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = 0.9;
+  const t0 = AC.currentTime;
+  bp.frequency.setValueAtTime(dir > 0 ? 520 : 1900, t0); bp.frequency.exponentialRampToValueAtTime(dir > 0 ? 1900 : 600, t0 + 0.42);
+  const g = AC.createGain(); g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(0.034, t0 + 0.1); g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.5);
+  s.connect(bp).connect(g).connect(bus); s.start(t0); s.stop(t0 + 0.55);
+}
+function thump(when = 0, v = 0.22) {
+  if (!AC || muted) return;
+  const t0 = AC.currentTime + when, o = AC.createOscillator(), g = AC.createGain();
+  o.frequency.setValueAtTime(78, t0); o.frequency.exponentialRampToValueAtTime(42, t0 + 0.16);
+  g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(v, t0 + 0.012); g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.24);
+  o.connect(g).connect(master); o.start(t0); o.stop(t0 + 0.3);
+}
+const muteBtn = $('#mute');
+muteBtn.addEventListener('click', () => {
+  tickNow(); muted = !muted; muteBtn.classList.toggle('off', muted);
+  if (AC) master.gain.setTargetAtTime(muted ? 0 : 0.9, AC.currentTime, 0.15);
+});
+document.addEventListener('visibilitychange', () => { if (!AC) return; if (document.hidden) AC.suspend(); else AC.resume(); });
+
+/* ======================= التنقّل ======================= */
+const minIdx = () => started ? 1 : 0;
+function maxIdx() { for (let i = 0; i < S.length; i++) if (S[i].gate && !solved[S[i].gate]) return i; return S.length - 1; }
+function go(i) {
+  if (mode === 'glide') return;
+  const mx = maxIdx();
+  if (i > mx) { nudge(mx); i = mx; note(-7, 0.09); tick(18); }
+  cur = clamp(i, minIdx(), S.length - 1); mode = 'spring';
+}
+// انتقال مع صوت ولمسة اهتزاز
+function goTo(i) {
+  const prev = cur; go(i);
+  if (cur !== prev) { swish(cur > prev ? 1 : -1); tick(7); if (cur > prev) nav++; }
+}
+function holdMsg(html) {
+  const hh = $('#holdHint'); if (hh.dataset.m === html) return;
+  hh.dataset.m = html; hh.innerHTML = html;
+  const hp = S[iHold].parts[S[iHold].parts.length - 1]; hp.h = hp.el.offsetHeight; hp.ly = null;
+}
+function burst(x, wy, n, sp) {
+  if (RM) return;
+  for (let i = 0; i < n; i++) { const a = Math.random() * 6.283, v = sp * (0.25 + Math.random() * 0.9); sparks.push({ x, y: wy, vx: Math.cos(a) * v, vy: Math.sin(a) * v, t0: T, life: 1 + Math.random() * 1.2, red: Math.random() < 0.45 }); }
+  if (sparks.length > 420) sparks.splice(0, sparks.length - 420);
+}
+function heartBurst() {
+  if (RM || !knot.heart) return; const cy = S[iKnot].y;
+  knot.heart.forEach((q, i) => { if (i % 2) return; const dx = q.x - CX, dy = q.y - cy, l = Math.hypot(dx, dy) || 1, v = 40 + Math.random() * 90;
+    sparks.push({ x: q.x, y: q.y, vx: dx / l * v, vy: dy / l * v, t0: T, life: 0.9 + Math.random(), red: Math.random() < 0.6 }); });
+}
+function nudge(i) {
+  const s = S[i]; if (!s || RM) return;
+  const el = s.parts[s.parts.length - 1]?.el; if (!el) return;
+  for (const c of el.children) if (c.animate) c.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-7px)' }, { transform: 'translateX(6px)' }, { transform: 'translateX(-3px)' }, { transform: 'translateX(0)' }], { duration: 420, easing: 'ease-out' });
+}
+function startGlide(toIdx, dur) {
+  glide = { from: posC, to: S[toIdx].y, t0: T, dur, idx: toIdx }; mode = 'glide'; settled = false; vel = 0;
+}
+function nearest(p) { let b = 0, bd = 1e9; S.forEach((s, i) => { const d = Math.abs(s.y - p); if (d < bd) { bd = d; b = i; } }); return b; }
+
+function arrive(i) {
+  const first = !seen.has(i); seen.add(i);
+  const s = S[i]; lastAct = T;
+  if (s.n != null) { note(s.n, first ? 0.34 : 0.18); if (s.ch && first) pluck(deg(s.n) / 2, 0.2, 0.04); }
+  clearTimeout(hintTimer); $('#hint').classList.remove('on');
+  if (i === iL1 && !seen.has(iL1 + 1)) hintTimer = setTimeout(() => { if (cur === iL1) $('#hint').classList.add('on'); }, 1400);
+  if (i === iDel && !memDone) dissolveMem(1100);
+  if (i > iDel && !memDone) dissolveMem(0);
+  if (i === iReu && first) {
+    blooms.push({ x: CX, y: H / 2, t0: T, dur: 1.8, r: Math.max(W, H) * 0.9, a: 0.5 });
+    chord([-7, -5, -3, 0, 2, 4, 7], 0.3, 0.085); vib([40, 60, 40]); burst(CX, S[iReu].y, 80, 170);
+  }
+  if (i === iEnd && first) blooms.push({ x: CX, y: H / 2, t0: T, dur: 2.2, r: Math.max(W, H) * 0.8, a: 0.22 });
+  if (i === iNames && first) { $('#names').classList.add('on'); [7, 6, 5, 4].forEach((n, k) => setTimeout(() => note(n, 0.2), 700 + k * 520)); }
+  if (i === iEnd) { hbNext = T + 1.2; if (!posterBlob) poster().then(b => posterBlob = b).catch(() => {}); }
+  if (i === iKnot && !knot.done) knot.since = T;
+}
+
+/* ======================= الإدخال ======================= */
+const pt = e => ({ x: e.clientX, y: e.clientY });
+// الإصبع يمسك الخيط: يقترب منه بقدر قُربه، وعند الإمساك يمرّ الخيط من تحت الإصبع تماماً
+function startGrab(p, strong) {
+  const wy = p.y + posC - H / 2; if (wy > revealY) return;
+  const dist = Math.abs(p.x - baseX(wy));
+  grab.on = true; grab.x = p.x; grab.wy = wy; grab.k = 0;
+  grab.R = strong ? 150 : 135; grab.dmax = strong ? 170 : 92;
+  grab.kt = strong ? 0.92 : 0.62 * (1 - sstep(70, 260, dist));
+}
+// عند الإفلات يرتدّ الخيط مثل وترٍ مشدود
+function releaseGrab(sound) {
+  if (!grab.on && grab.k < 0.002) return;
+  const k = grab.k; grab.on = false; grab.k = 0;
+  const xn = TX(grab.wy), d = clamp(grab.x - xn, -grab.dmax, grab.dmax) * k;
+  if (Math.abs(d) > 1.5) { plucks.push({ y: grab.wy, t0: T, amp: d, w: grab.R, c: 1 }); if (plucks.length > 8) plucks.shift(); }
+  if (sound && Math.abs(d) > 14) pluck(deg(2 + (cur % 5)), clamp(Math.abs(d) / 420, 0.05, 0.15));
+}
+addEventListener('pointerdown', e => {
+  if (e.target.closest && e.target.closest('button')) return;
+  const p = pt(e); lastAct = T; clearTimeout(hintTimer); $('#hint').classList.remove('on');
+  if (e.pointerType === 'mouse') document.documentElement.classList.add('grabbing');
+  ripples.push({ x: p.x, y: p.y, t0: T }); if (ripples.length > 6) ripples.shift();
+  if (!started) { begin(); return; }
+  if (mode === 'glide') return;
+  touch.on = true; touch.x = p.x; touch.y = p.y;
+  touchThread(p, 0.6);
+  const atGate = settled || Math.abs(posC - S[cur].y) < 30;
+  if (cur === iKnot && !knot.done && atGate) {
+    knot.on = true; knot.pts = [{ x: p.x, y: p.y }]; knot.sum = 0; knot.lastA = null; knot.fade = null; knot.len = 0; return;
+  }
+  const holding = cur === iHold && !solved.hold && atGate;
+  if (holding) { hold.on = true; hold.x = p.x; hold.y = p.y; vib(15); holdMsg('لا تُفلتيه…'); }
+  startGrab(p, holding);
+  drag = { id: e.pointerId, x0: p.x, y0: p.y, p0: posC, s: [{ y: p.y, t: e.timeStamp }], moved: false, lx: p.x, lt: e.timeStamp, t0: e.timeStamp, v0: vel };
+  mode = 'drag'; vel = 0;
+}, { passive: true });
+addEventListener('pointermove', e => {
+  const p = pt(e);
+  if (touch.on) { touch.x = p.x; touch.y = p.y; }
+  if (knot.on) { knotMove(p); return; }
+  if (hold.on) { hold.x = p.x; hold.y = p.y; }
+  if (!drag || e.pointerId !== drag.id || mode === 'glide') return;
+  const dy = drag.y0 - p.y;
+  if (Math.abs(dy) > 8 || Math.abs(p.x - drag.x0) > 8) drag.moved = true;
+  if (hold.on && Math.hypot(p.x - drag.x0, dy) > 22) { hold.on = false; grab.kt = 0.35; grab.dmax = 90; }
+  let np = drag.p0 + dy;
+  const lo = S[minIdx()].y, hi = S[maxIdx()].y;
+  if (np > hi) np = hi + (np - hi) * 0.3; if (np < lo) np = lo + (np - lo) * 0.3;
+  posC = np;
+  if (grab.on) { grab.x = p.x; grab.wy = p.y + posC - H / 2; }
+  drag.s.push({ y: p.y, t: e.timeStamp }); if (drag.s.length > 8) drag.s.shift();
+  const dtm = Math.max(1, e.timeStamp - drag.lt), vx = (p.x - drag.lx) / dtm;
+  if (Math.abs(vx) > 0.35) touchThread(p, Math.min(1, Math.abs(vx) / 2) * Math.sign(vx));
+  drag.lx = p.x; drag.lt = e.timeStamp;
+}, { passive: true });
+const up = e => {
+  touch.on = false; document.documentElement.classList.remove('grabbing');
+  if (knot.on) { knotUp(); return; }
+  const wasHold = hold.on; hold.on = false;
+  releaseGrab(wasHold);
+  if (wasHold && !solved.hold && hold.p > 0.03) holdMsg('أبقي إصبعكِ…<br>حتى يكتمل الضوء');
+  if (mode === 'glide') { drag = null; return; }
+  const d = drag;
+  if (!d || (e && e.pointerId !== d.id)) return;
+  drag = null;
+  // نقرة خفيفة = الشاشة التالية
+  if (e && e.type === 'pointerup' && !d.moved && e.timeStamp - d.t0 < 330) {
+    mode = 'spring'; vel = d.v0;
+    if (cur === iHold && !solved.hold) return;
+    goTo(cur + 1); return;
+  }
+  const s = d.s, a = s[0], b = s[s.length - 1];
+  let v = 0; if (b.t - a.t > 0 && e && e.timeStamp - b.t < 90) v = (a.y - b.y) / (b.t - a.t);
+  const dist = posC - d.p0;
+  let i = nearest(posC);
+  const fwd = v > 0.25 || dist > H * 0.08, back = v < -0.25 || dist < -H * 0.08;
+  if (i === cur && fwd) i = cur + 1; else if (i === cur && back) i = cur - 1;
+  vel = clamp(v * 1000, -3000, 3000) * 0.6;
+  mode = 'spring'; goTo(i);
+};
+addEventListener('pointerup', up, { passive: true });
+addEventListener('pointercancel', up, { passive: true });
+document.addEventListener('touchmove', e => e.preventDefault(), { passive: false });
+// iOS: الصوت يُفتح مع رفع الإصبع أيضاً
+const unlock = () => { if (!started) return; if (!AC) audioInit(); if (AC && AC.state !== 'running') AC.resume(); };
+['touchend', 'pointerup', 'click'].forEach(ev => addEventListener(ev, unlock, { passive: true }));
+document.addEventListener('gesturestart', e => e.preventDefault());
+addEventListener('wheel', e => {
+  e.preventDefault();
+  if (!started || mode === 'glide') return;
+  const t = performance.now(); if (t < wheelLock) return;
+  wheelAcc += e.deltaY * (e.deltaMode === 1 ? 16 : 1);
+  lastAct = T;
+  if (Math.abs(wheelAcc) > 36) { goTo(cur + Math.sign(wheelAcc)); wheelAcc = 0; wheelLock = t + 560; }
+}, { passive: false });
+addEventListener('keydown', e => {
+  if (!started) { if (e.key === 'Enter' || e.key === ' ') begin(); return; }
+  if (e.target.closest && e.target.closest('button') && (e.key === 'Enter' || e.key === ' ')) return;
+  lastAct = T;
+  if (['ArrowDown', 'PageDown', ' ', 'ArrowLeft'].includes(e.key)) { e.preventDefault(); goTo(cur + 1); }
+  if (['ArrowUp', 'PageUp', 'ArrowRight'].includes(e.key)) { e.preventDefault(); goTo(cur - 1); }
+});
+let lastPluckSound = 0;
+function touchThread(p, strength) {
+  const wy = p.y + posC - H / 2;
+  if (wy > revealY) return;
+  const x = TX(wy);
+  if (Math.abs(p.x - x) > 34) return;
+  if (plucks.length > 6) plucks.shift();
+  plucks.push({ y: wy, t0: T, amp: 9 * strength });
+  if (T - lastPluckSound > 0.14) { lastPluckSound = T; note([0, 2, 4, 7][(Math.random() * 4) | 0], 0.14); }
+}
+
+/* ======================= البداية ======================= */
+function begin() {
+  if (started) return;
+  started = true; solved.start = true; startT = T; audioInit(); if (AC && AC.state === 'suspended') AC.resume();
+  revealAnim = { t0: T, from: S[0].y };
+  blooms.push({ x: TX(S[0].y), y: H / 2, t0: T, dur: 1.2, r: Math.min(W, H) * 0.6, a: 0.35 });
+  note(4, 0.32); tick(14);
+  muteBtn.classList.add('on'); $('#tl').style.opacity = 1;
+  setTimeout(() => go(iL1), 650);
+}
+
+/* ======================= الحذف: الكلمات تتحوّل غباراً ======================= */
+function dissolveMem(delay) {
+  memDone = true;
+  const spans = [...document.querySelectorAll('.mem span')];
+  spans.forEach((sp, k) => setTimeout(() => dissolve(sp), delay + k * (delay ? 380 : 0)));
+  if (delay) setTimeout(() => note(-3, 0.16), delay + 600);
+}
+function dissolve(sp) {
+  if (sp.classList.contains('gone')) return;
+  const r = sp.getBoundingClientRect(); sp.classList.add('gone');
+  if (RM || Math.abs(posC - S[iDel].y) > 0.3 * H || r.bottom < 0 || r.top > H || r.width < 2) return;
+  const cs = getComputedStyle(sp), w = Math.ceil(r.width), h = Math.ceil(r.height);
+  const oc = document.createElement('canvas'); oc.width = w; oc.height = h; const o = oc.getContext('2d');
+  o.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`; o.textAlign = 'center'; o.textBaseline = 'middle'; o.direction = 'rtl';
+  o.fillStyle = '#fff'; o.fillText(sp.textContent, w / 2, h / 2 - 1);
+  o.strokeStyle = 'rgba(255,255,255,.35)'; o.lineWidth = 1; o.beginPath();
+  if (o.roundRect) o.roundRect(0.5, 0.5, w - 1, h - 1, h / 2); else o.rect(0.5, 0.5, w - 1, h - 1); o.stroke();
+  const d = o.getImageData(0, 0, w, h).data, base = posC - H / 2;
+  for (let y = 0; y < h; y += 2) for (let x = 0; x < w; x += 2) {
+    const a = d[(y * w + x) * 4 + 3]; if (a < 70 || Math.random() < 0.15) continue;
+    parts.push({ x: r.left + x, y: r.top + y + base, vx: -6 - Math.random() * 22, vy: -8 - Math.random() * 26,
+      t0: T + (w - x) / w * 0.55 + Math.random() * 0.12, life: 1.4 + Math.random() * 1.3, a: (a / 255) * 0.75, ph: Math.random() * 6 });
+  }
+}
+
+/* ======================= العقدة ======================= */
+function knotMove(p) {
+  const L = knot.pts[knot.pts.length - 1];
+  const dd = Math.hypot(p.x - L.x, p.y - L.y); if (dd < 3) return;
+  knot.pts.push({ x: p.x, y: p.y }); if (knot.pts.length > 320) knot.pts.shift();
+  knot.len += dd;
+  const cx = CX, cy = H / 2, dist = Math.hypot(p.x - cx, p.y - cy);
+  if (dist > 22) {
+    const a = Math.atan2(p.y - cy, p.x - cx);
+    if (knot.lastA != null) { let da = a - knot.lastA; if (da > Math.PI) da -= 2 * Math.PI; if (da < -Math.PI) da += 2 * Math.PI; knot.sum += da; }
+    knot.lastA = a;
+  }
+  if (knot.len - knot.lastNote > 46) { knot.lastNote = knot.len; note(Math.min(7, Math.floor(Math.abs(knot.sum) / (Math.PI / 3.2))), 0.16); }
+  if (Math.abs(knot.sum) > 5.0) completeKnot();
+}
+function knotUp() {
+  knot.on = false;
+  if (knot.done) return;
+  if (Math.abs(knot.sum) > 3.3) { completeKnot(); return; }
+  knot.fade = T; knot.lastNote = 0;
+}
+function resample(pts, n) {
+  const L = [0]; for (let i = 1; i < pts.length; i++) L.push(L[i - 1] + Math.hypot(pts[i].x - pts[i - 1].x, pts[i].y - pts[i - 1].y));
+  const tot = L[L.length - 1] || 1, out = []; let j = 0;
+  for (let k = 0; k < n; k++) {
+    const d = tot * k / (n - 1); while (j < L.length - 2 && L[j + 1] < d) j++;
+    const t = (d - L[j]) / ((L[j + 1] - L[j]) || 1);
+    out.push({ x: lerp(pts[j].x, pts[j + 1]?.x ?? pts[j].x, t), y: lerp(pts[j].y, pts[j + 1]?.y ?? pts[j].y, t) });
+  }
+  return out;
+}
+const area = p => { let s = 0; for (let i = 0; i < p.length; i++) { const a = p[i], b = p[(i + 1) % p.length]; s += a.x * b.y - b.x * a.y; } return s; };
+function heartPts(n, cx, cy, s) {
+  const a = [];
+  for (let i = 0; i < n; i++) {
+    const t = i / n * Math.PI * 2, x = 16 * Math.pow(Math.sin(t), 3);
+    const y = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+    a.push({ x: cx + x * s, y: cy + (y - 2.55) * s });
+  }
+  return a;
+}
+function completeKnot() {
+  if (knot.done) return;
+  knot.done = true; knot.on = false; solved.knot = true;
+  const base = posC - H / 2, N = 120;
+  let from = resample(knot.pts.map(q => ({ x: q.x, y: q.y + base })), N);
+  let to = heartPts(N, CX, S[iKnot].y, heartS);
+  if (Math.sign(area(from)) !== Math.sign(area(to))) to.reverse();
+  let bi = 0, bd = 1e9; to.forEach((q, i) => { const d = Math.hypot(q.x - from[0].x, q.y - from[0].y); if (d < bd) { bd = d; bi = i; } });
+  to = to.slice(bi).concat(to.slice(0, bi));
+  knot.morph = { from, to, t0: T, dur: 1.25 };
+  knot.heart = heartPts(N, CX, S[iKnot].y, heartS);
+  chord([0, 2, 4, 7, 9], 0.26, 0.09); tick([25, 50, 25], 1800);
+  setTimeout(() => { blooms.push({ x: CX, y: S[iKnot].y - (posC - H / 2), t0: T, dur: 1.4, r: Math.min(W, H) * 0.55, a: 0.32 }); heartBurst(); }, 1150);
+  const hh = $('#knotHint');
+  hh.animate ? hh.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 350, fill: 'forwards' }).onfinish = () => {
+    hh.innerHTML = 'عُقدةٌ…<br>لا يحلُّها الزمان.'; hh.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 700, fill: 'forwards' });
+    knotPart.h = knotPart.el.offsetHeight; knotPart.ly = null;
+  } : (hh.innerHTML = 'عُقدةٌ…<br>لا يحلُّها الزمان.');
+}
+const knotPart = S[iKnot].parts[S[iKnot].parts.length - 1];
+
+/* ======================= الأسماء ======================= */
+function fitNames() {
+  const a = $('#nmA'), b = $('#nmB'), svg = $('#names'); if (!a || !a.getBBox) return;
+  try {
+    const wa = a.getBBox().width, wb = b.getBBox().width, gap = 34;
+    const total = wa + wb + gap * 2 + 24, vw = Math.max(300, total), c = vw / 2;
+    svg.setAttribute('viewBox', `0 0 ${vw} 100`);
+    a.setAttribute('x', c + gap + wa / 2); b.setAttribute('x', c - gap - wb / 2);
+    const box = Math.min(W - 24, 560), p0 = S[iNames].parts.find(q => q.anchor === 'mid');
+    if (p0) p0.el.style.width = box + 'px';
+    svg.style.width = Math.min(box, vw * 1.1) + 'px';
+  } catch (e) {}
+  const p = S[iNames].parts.find(q => q.anchor === 'mid'); if (p) { p.h = p.el.offsetHeight; p.ly = null; }
+}
+
+/* ======================= صورة للاحتفاظ ======================= */
+async function poster() {
+  try { await Promise.all(['600 92px "Markazi Text"', '400 40px Amiri', '700 80px "Aref Ruqaa"', '300 28px "Noto Kufi Arabic"'].map(f => document.fonts.load(f, 'شهد'))); } catch (e) {}
+  const c = document.createElement('canvas'); c.width = 1080; c.height = 1920; const g = c.getContext('2d');
+  g.fillStyle = '#0a080b'; g.fillRect(0, 0, 1080, 1920);
+  const rg = g.createRadialGradient(540, 880, 40, 540, 880, 1150); rg.addColorStop(0, 'rgba(96,18,34,.34)'); rg.addColorStop(1, 'rgba(10,8,11,0)');
+  g.fillStyle = rg; g.fillRect(0, 0, 1080, 1920);
+  const hx = 540, hy = 1712, hs = 3.4, hp = heartPts(140, hx, hy, hs);
+  const path = new Path2D(); path.moveTo(1012, -20);
+  for (let y = -20; y <= 1520; y += 8) path.lineTo(1012 + Math.sin(y / 130) * 9, y);
+  const top = hp[0]; path.bezierCurveTo(1012, 1640, hx + 60, top.y - 120, top.x, top.y);
+  for (let i = 1; i <= hp.length; i++) { const q = hp[i % hp.length]; path.lineTo(q.x, q.y); }
+  path.bezierCurveTo(hx, hy + 100, hx - 30, 1860, hx, 1940);
+  g.lineCap = 'round'; g.lineJoin = 'round';
+  g.save(); g.shadowColor = 'rgba(232,40,63,.95)'; g.shadowBlur = 26; g.strokeStyle = 'rgba(232,40,63,.85)'; g.lineWidth = 3.2; g.stroke(path); g.restore();
+  g.strokeStyle = 'rgba(255,110,126,1)'; g.lineWidth = 1.6; g.stroke(path);
+  g.textAlign = 'center'; g.direction = 'rtl';
+  g.fillStyle = 'rgba(242,235,232,.45)'; g.font = '300 30px "Noto Kufi Arabic"'; g.fillText('إلى ' + HER, 540, 168);
+  g.fillStyle = '#f2ebe8'; g.font = '600 92px "Markazi Text"'; g.fillText('خيطٌ لا ينقطع', 540, 282);
+  g.font = '400 40px Amiri'; g.fillStyle = 'rgba(242,235,232,.92)';
+  let y = 440; for (const [a, b] of POEM1) { g.fillText(a, 540, y); g.fillText(b, 540, y + 66); y += 160; }
+  g.font = '700 76px "Aref Ruqaa"'; g.fillStyle = '#f2ebe8';
+  const wa = g.measureText(HIM).width, wb = g.measureText(HER).width, gap = 16 * hs + 34;
+  g.fillText(HIM, hx + gap + wa / 2, hy + 26); g.fillText(HER, hx - gap - wb / 2, hy + 26);
+  g.fillStyle = 'rgba(242,235,232,.42)'; g.font = '300 28px "Noto Kufi Arabic"'; g.fillText('من ٢٠١٩… إلى آخر العمر', 540, 1868);
+  return await new Promise(r => c.toBlob(r, 'image/png'));
+}
+async function keep() {
+  let blob = posterBlob; if (!blob) { try { blob = posterBlob = await poster(); } catch (e) { return; } }
+  const name = 'khayt-' + Date.now() + '.png';
+  try {
+    const file = new File([blob], name, { type: 'image/png' });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file] }); return; }
+  } catch (e) { if (e && e.name === 'AbortError') return; }
+  const url = URL.createObjectURL(blob), a = document.createElement('a');
+  a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 5000);
+}
+$('#keep').addEventListener('click', () => { tickNow(); note(7, 0.2); keep(); });
+$('#again').addEventListener('click', () => { tickNow(); note(0, 0.2); whoosh(2.6); startGlide(iL1, 2.8); });
+
+/* ======================= الرسم ======================= */
+function glowAt(x, y, r, a, warm) {
+  if (a <= 0.01) return;
+  const R = r * 7, g = ctx.createRadialGradient(x, y, 0, x, y, R);
+  g.addColorStop(0, `rgba(255,${warm ? 236 : 242},${warm ? 214 : 238},${a})`);
+  g.addColorStop(0.11, `rgba(255,${warm ? 196 : 180},${warm ? 170 : 186},${0.6 * a})`);
+  g.addColorStop(0.36, `rgba(232,40,63,${0.17 * a})`);
+  g.addColorStop(1, 'rgba(232,40,63,0)');
+  ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, R, 0, 7); ctx.fill();
+  ctx.globalCompositeOperation = 'source-over';
+}
+function strokeChunks(p, mul) {
+  const n = p.length / 3, CH = 4;
+  for (let i = 0; i < n - 1; i += CH) {
+    const j = Math.min(i + CH, n - 1), a = ((p[i * 3 + 2] + p[j * 3 + 2]) / 2) * mul;
+    if (a < 0.01) continue;
+    ctx.beginPath(); ctx.moveTo(p[i * 3], p[i * 3 + 1]); for (let k = i + 1; k <= j; k++) ctx.lineTo(p[k * 3], p[k * 3 + 1]);
+    ctx.globalCompositeOperation = 'lighter';
+    ctx.strokeStyle = `rgba(232,40,63,${(0.055 * a).toFixed(3)})`; ctx.lineWidth = 11; ctx.stroke();
+    ctx.strokeStyle = `rgba(232,40,63,${(0.15 * a).toFixed(3)})`; ctx.lineWidth = 4.4; ctx.stroke();
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.strokeStyle = `rgba(245,74,94,${Math.min(1, a).toFixed(3)})`; ctx.lineWidth = 1.3 + 0.5 * a; ctx.stroke();
+  }
+}
+function strokePts(pts, a, close) {
+  if (!pts.length) return;
+  const run = () => { ctx.beginPath(); ctx.moveTo(pts[0].x, pts[0].y); for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i].x, pts[i].y); if (close) ctx.closePath(); };
+  ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  run(); ctx.globalCompositeOperation = 'lighter';
+  ctx.strokeStyle = `rgba(232,40,63,${0.07 * a})`; ctx.lineWidth = 12; ctx.stroke();
+  ctx.strokeStyle = `rgba(232,40,63,${0.18 * a})`; ctx.lineWidth = 4.5; ctx.stroke();
+  ctx.globalCompositeOperation = 'source-over';
+  ctx.strokeStyle = `rgba(245,74,94,${a})`; ctx.lineWidth = 1.8; ctx.stroke();
+}
+// الخيط يمرّ «تحت» الكلام: يخفت حيث يوجد نص
+function maskAt(x, sy) {
+  let m = 1;
+  // يخفت تحت خطّ الزمن في أعلى الشاشة
+  if (started && sy < 64 && Math.abs(x - CX) < tlW / 2 + 64) m *= 0.18 + 0.82 * sstep(14, 62, sy);
+  for (const r of MASKS) {
+    if (Math.abs(x - CX) > r.hw) continue;
+    const k = sstep(r.t - 18, r.t + 2, sy) * (1 - sstep(r.b - 2, r.b + 18, sy));
+    if (k > 0) m *= 1 - 0.96 * k * r.o;
+  }
+  return m;
+}
+function drawThread(top) {
+  const y0 = top - 30, y1 = Math.min(top + H + 30, revealY);
+  if (y1 <= y0) return;
+  const yR = S[iReu].y, A = [], B = []; let li = 0;
+  while (li < LOOPS.length && LOOPS[li].y < y0) li++;
+  for (let y = y0; y <= y1 + 4.9; y += 5) {
+    const yy = Math.min(y, y1), x = TX(yy), al = alphaAt(yy) * maskAt(x, yy - top);
+    const tw = sstep(yR, yR + 70, yy), d = tw * 3.6 * Math.sin(yy * 0.045 - T * 0.9);
+    A.push(x + d, yy - top, al);
+    if (tw > 0) B.push(x - d, yy - top, al * tw);
+    while (li < LOOPS.length && LOOPS[li].y >= yy && LOOPS[li].y < yy + 5) {
+      const L = LOOPS[li++], lx = TX(L.y), la = alphaAt(L.y);
+      for (let k = 1; k <= 28; k++) { const th = k / 28 * Math.PI * 2; A.push(lx + L.d * L.r * Math.sin(th), L.y - top - L.r * (1 - Math.cos(th)), la); }
+    }
+    if (yy >= y1) break;
+  }
+  ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  strokeChunks(A, 1); if (B.length > 6) strokeChunks(B, 0.85);
+  // عُقد السنين
+  S.forEach(s => {
+    if (!s.year) return; const sy = s.y - top; if (sy < -20 || sy > H + 20 || s.y > revealY) return;
+    const a = alphaAt(s.y); glowAt(TX(s.y), sy, 2.2, 0.55 * a + 0.2, false);
+  });
+}
+// ذرّات ضوء بعيدة تتحرّك أبطأ من الخيط فتعطي عمقاً
+function drawMotes() {
+  if (RM) return;
+  const span = H + 60; ctx.fillStyle = '#ffe6e1';
+  for (const m of MOTES) {
+    let y = (m.y * span - posC * m.z * 0.4 - T * 5 * m.z) % span; if (y < 0) y += span; y -= 30;
+    const x = m.x * W + Math.sin(T * 0.21 + m.ph) * 14 * m.z;
+    ctx.globalAlpha = m.a * (0.6 + 0.4 * Math.sin(T * 0.7 + m.ph * 2));
+    ctx.beginPath(); ctx.arc(x, y, m.r, 0, 7); ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+}
+// حلقتان تتّسعان: «المسيني هنا»
+function sonar(x, y, a) {
+  if (RM) return;
+  ctx.lineWidth = 1;
+  for (let k = 0; k < 2; k++) {
+    const f = (T * 0.45 + k * 0.5) % 1, r = 9 + f * 44;
+    ctx.strokeStyle = `rgba(255,214,210,${(0.32 * a * (1 - f) * Math.min(1, f * 6)).toFixed(3)})`;
+    ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.stroke();
+  }
+}
+function draw(dt) {
+  ctx.clearRect(0, 0, W, H);
+  const top = posC - H / 2;
+  drawMotes();
+  drawThread(top);
+
+  // رأس الخيط قبل البداية / أثناء النزول
+  if (revealY < 1e8) {
+    const by = revealY - top, bx = TX(revealY);
+    if (by > -40 && by < H + 40) {
+      const pulse = started ? 1 : 0.8 + 0.2 * Math.sin(T * 3.6); glowAt(bx, by, 3.4 * pulse, 0.95, false);
+      if (!started && READY) sonar(bx, by, 1);
+    }
+  }
+
+  // العقدة: أثر الإصبع، التحوّل، القلب
+  if (knot.morph) {
+    const m = knot.morph, f = eio(clamp((T - m.t0) / m.dur, 0, 1));
+    const pts = m.from.map((q, i) => ({ x: lerp(q.x, m.to[i].x, f), y: lerp(q.y, m.to[i].y, f) - top }));
+    strokePts(pts, 1, f > 0.98);
+    if (f >= 1) knot.morph = null;
+  } else if (knot.heart) {
+    const beat = 1 + 0.035 * Math.max(0, Math.sin(T * 2.4)) ** 8;
+    const cy = S[iKnot].y;
+    const pts = knot.heart.map(q => ({ x: CX + (q.x - CX) * beat, y: cy + (q.y - cy) * beat - top }));
+    strokePts(pts, 1, true);
+  } else if (knot.pts.length > 1) {
+    let a = 1; if (knot.fade != null) { a = 1 - (T - knot.fade) / 0.7; if (a <= 0) { knot.pts = []; knot.fade = null; a = 0; } }
+    if (a > 0) strokePts(knot.pts, a, false);
+  }
+  // يد شبحية تعلّم رسم الدائرة
+  if (cur === iKnot && !knot.done && !knot.on && settled && T - knot.since > 1.6 && !RM) {
+    const r = heartS * 16 * 0.95, cy = S[iKnot].y - top;
+    for (let k = 0; k < 14; k++) {
+      const th = (T - knot.since) * 2.4 - k * 0.09;
+      const a = (1 - k / 14) * 0.35 * Math.min(1, (T - knot.since - 1.6) / 0.8);
+      ctx.fillStyle = `rgba(242,235,232,${a})`; ctx.beginPath(); ctx.arc(CX + Math.cos(th) * r, cy + Math.sin(th) * r * 0.86, 2.4 - k * 0.12, 0, 7); ctx.fill();
+    }
+  }
+
+  // نبضات تسري في الخيط
+  for (let i = pulses.length - 1; i >= 0; i--) {
+    const p = pulses[i], age = T - p.t0; if (age > p.life) { pulses.splice(i, 1); continue; }
+    if (age < 0) continue;
+    const wy = p.y + p.dir * p.speed * age, sy = wy - top;
+    if (sy < -30 || sy > H + 30) continue;
+    glowAt(TX(wy), sy, 2.6, (1 - age / p.life) * p.a, false);
+  }
+
+  // النوران: هي (عند منتصف الشاشة دائماً) وهو
+  const y19 = S[i19].y, ySep = S[iSep].y, yR = S[iReu].y, yH = S[iHold].y;
+  const hx0 = TX(posC), lane = clamp(Math.abs(hx0 - CX) / OFF, 0, 1);
+  const th = T * 0.55, pdx = 14 * (1 - 0.72 * lane) * Math.cos(th), pdy = (5 + 8 * lane) * Math.sin(th);
+  let herA = sstep(y19 - 0.75 * H, y19 - 0.15 * H, posC);
+  if (posC > ySep + 0.4 * H && posC < yR - 0.3 * H && !solved.hold) herA *= 0.62;
+  const boost = hold.p * 0.6;
+  let herDX = 0, herDY = 0, him = null;
+  if (posC < ySep + 0.85 * H) {
+    if (posC <= y19) { herDX = -17; him = { dx: 17, dy: 0, a: herA }; }
+    else if (posC <= ySep) { const f = eio((posC - y19) / (ySep - y19)); herDX = -17 * (1 - f); him = { dx: 17 * (1 - f), dy: f * 0.24 * H, a: herA }; }
+    else { const f = (posC - ySep) / (0.85 * H); him = { dx: 0, dy: 0.24 * H + f * 0.7 * H, a: herA * (1 - f) }; }
+  } else if (posC > yH) {
+    if (posC < yR) {
+      const f = sstep(yR - 0.35 * H, yR, posC);
+      him = { dx: pdx, dy: yR - posC + pdy, a: sstep(yH, yH + 0.4 * H, posC) }; herDX = -pdx * f; herDY = -pdy * f;
+    } else { him = { dx: pdx, dy: pdy, a: 1 }; herDX = -pdx; herDY = -pdy; herA = 1; }
+  }
+  if (him && him.a > 0.01 && him.dy < H) {
+    const hx = TX(posC + him.dy) + him.dx, hy = H / 2 + him.dy;
+    if (posC <= ySep && herA > 0.02) { // الرابط الصغير بينهما في ٢٠١٩
+      const f = posC <= y19 ? 0 : (posC - y19) / (ySep - y19), bx0 = hx0 + herDX;
+      if (f < 0.95) strokePts([{ x: bx0, y: H / 2 }, { x: (bx0 + hx) / 2, y: (H / 2 + hy) / 2 + 9 * (1 - f) }, { x: hx, y: hy }], herA * (1 - f) * 0.9, false);
+    }
+    glowAt(hx, hy, 4.1, him.a, true);
+  }
+  // وهي تُمسك الخيط يذهب نورها إلى إصبعها
+  if (hold.pull > 0.001) { herDX += (hold.x - hx0 - herDX) * hold.pull; herDY += (hold.y - H / 2 - herDY) * hold.pull; }
+  if (herA > 0.01) glowAt(hx0 + herDX, H / 2 + herDY, 4.1 + boost * 3, Math.min(1, herA + boost), false);
+  if (cur === iHold && !solved.hold && hold.p < 0.02 && !hold.on && settled) sonar(hx0 + herDX, H / 2 + herDY, 1);
+
+  // ضوء الإصبع وتموّجات اللمس
+  if (touch.a > 0.01) glowAt(touch.x, touch.y, 5.5, 0.16 * touch.a, true);
+  for (let i = ripples.length - 1; i >= 0; i--) {
+    const r = ripples[i], f = (T - r.t0) / 0.6; if (f >= 1) { ripples.splice(i, 1); continue; }
+    const e = 1 - Math.pow(1 - f, 3);
+    ctx.strokeStyle = `rgba(255,222,216,${(0.34 * (1 - f)).toFixed(3)})`; ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.arc(r.x, r.y, 12 + 30 * e, 0, 7); ctx.stroke();
+  }
+
+  // قرص الإمساك: ستّون علامة تضيء واحدةً بعد الأخرى
+  if (cur === iHold && !solved.hold && hold.p > 0.001) {
+    const x = hold.x, y = hold.y, p = hold.p, n = 60, a0 = -Math.PI / 2;
+    glowAt(x, y, 3 + p * 4, 0.16 + 0.4 * p, false);
+    ctx.lineCap = 'round';
+    const litP = new Path2D(), dim = new Path2D();
+    for (let i = 0; i < n; i++) {
+      const on = i / n < p, a = a0 - i / n * Math.PI * 2, r1 = on ? 58 : 54, P = on ? litP : dim;
+      P.moveTo(x + Math.cos(a) * 49, y + Math.sin(a) * 49); P.lineTo(x + Math.cos(a) * r1, y + Math.sin(a) * r1);
+    }
+    ctx.strokeStyle = 'rgba(242,235,232,.15)'; ctx.lineWidth = 1; ctx.stroke(dim);
+    ctx.globalCompositeOperation = 'lighter'; ctx.strokeStyle = 'rgba(232,40,63,.35)'; ctx.lineWidth = 4; ctx.stroke(litP);
+    ctx.globalCompositeOperation = 'source-over'; ctx.strokeStyle = 'rgba(255,120,134,.98)'; ctx.lineWidth = 1.6; ctx.stroke(litP);
+    ctx.strokeStyle = 'rgba(242,235,232,.1)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(x, y, 43, 0, 7); ctx.stroke();
+    ctx.strokeStyle = 'rgba(232,40,63,.9)'; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.arc(x, y, 43, a0, a0 - p * Math.PI * 2, true); ctx.stroke();
+  }
+
+  // غبار الكلمات المحذوفة
+  if (parts.length) {
+    for (let i = parts.length - 1; i >= 0; i--) {
+      const q = parts[i], age = T - q.t0;
+      if (age > q.life) { parts.splice(i, 1); continue; }
+      if (age > 0) { q.x += (q.vx + Math.sin(T * 2 + q.ph) * 8) * dt; q.y += q.vy * dt; q.vy -= 4 * dt; }
+      const a = age <= 0 ? q.a : q.a * (1 - age / q.life), sy = q.y - top;
+      if (sy < -5 || sy > H + 5) continue;
+      ctx.fillStyle = `rgba(242,235,232,${a.toFixed(3)})`; ctx.fillRect(q.x, sy, 1.5, 1.5);
+    }
+  }
+
+  // شرارات اللقاء والعقدة
+  if (sparks.length) {
+    const fr = 1 - Math.min(1, dt * 1.6);
+    ctx.globalCompositeOperation = 'lighter';
+    for (let i = sparks.length - 1; i >= 0; i--) {
+      const s = sparks[i], f = (T - s.t0) / s.life; if (f >= 1) { sparks.splice(i, 1); continue; }
+      s.vx *= fr; s.vy = s.vy * fr + 14 * dt; s.x += s.vx * dt; s.y += s.vy * dt;
+      const sy = s.y - top; if (sy < -10 || sy > H + 10) continue;
+      const a = (1 - f) * (1 - f);
+      ctx.fillStyle = s.red ? `rgba(245,74,94,${a.toFixed(3)})` : `rgba(255,232,226,${(a * 0.9).toFixed(3)})`;
+      ctx.beginPath(); ctx.arc(s.x, sy, 1.3, 0, 7); ctx.fill();
+    }
+    ctx.globalCompositeOperation = 'source-over';
+  }
+
+  // ومضات
+  for (let i = blooms.length - 1; i >= 0; i--) {
+    const b = blooms[i], f = (T - b.t0) / b.dur; if (f >= 1) { blooms.splice(i, 1); continue; }
+    const r = b.r * (0.15 + 0.85 * (1 - Math.pow(1 - f, 3))), a = b.a * (1 - f);
+    const g = ctx.createRadialGradient(b.x, b.y, 0, b.x, b.y, r);
+    g.addColorStop(0, `rgba(255,226,222,${a})`); g.addColorStop(0.3, `rgba(232,40,63,${a * 0.35})`); g.addColorStop(1, 'rgba(232,40,63,0)');
+    ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); ctx.globalCompositeOperation = 'source-over';
+  }
+}
+
+/* ======================= النصوص على الشاشة ======================= */
+const PAR = 0.72, MASKS = [];
+function updateDOM() {
+  MASKS.length = 0;
+  const hw = Math.min(W - 96, 540) / 2 + 6;
+  for (const p of PARTS) {
+    const d = Math.abs(posC - p.s.y) / H;
+    let o = 1 - sstep(0.1, 0.42, d);
+    if (p.s.id === 'start' && started) o *= 1 - clamp((T - startT) / 0.5, 0, 1);
+    if (o <= 0.001) { if (p.lo !== 0) { p.el.style.opacity = 0; p.el.style.visibility = 'hidden'; p.lo = 0; } continue; }
+    if (!p.rev && READY && o > 0.02 && (started || p.s.id === 'start')) { p.rev = true; p.el.classList.add('in'); }
+    const sy = H / 2 + (p.s.y - posC) * PAR;
+    const ty = p.anchor === 'mid' ? sy - p.h / 2 : p.anchor === 'top' ? sy - G - p.h : sy + G;
+    if (!(p.s.id === 'names' && p.anchor === 'mid')) MASKS.push({ t: ty, b: ty + p.h, hw, o });
+    // عمق: الكلام الراحل يصغر قليلاً ويضبب
+    const sc = RM ? 1 : 1 - 0.04 * (1 - o), bl = RM || o > 0.97 ? 0 : Math.min(5, (1 - o) * 6);
+    if (p.ly === null || Math.abs(ty - p.ly) > 0.3 || Math.abs(sc - (p.ls || 1)) > 0.0008) { p.el.style.transform = `translate3d(-50%,${ty.toFixed(1)}px,0) scale(${sc.toFixed(4)})`; p.ly = ty; p.ls = sc; }
+    if (Math.abs(bl - (p.lb || 0)) > 0.12 || (bl === 0 && p.lb)) { p.el.style.filter = bl ? `blur(${bl.toFixed(2)}px)` : ''; p.lb = bl; }
+    if (Math.abs(o - p.lo) > 0.004) { p.el.style.opacity = o.toFixed(3); if (p.lo <= 0) p.el.style.visibility = 'visible'; p.lo = o; }
+  }
+  // خطّ الزمن: النقطة تمشي من ٢٠١٩ إلى ٢٠٢٦
+  const pr = clamp((posC - S[i19].y) / (S[iReu].y - S[i19].y), 0, 1);
+  if (Math.abs(pr - tlP) > 0.0004) {
+    TLB.style.transform = `scaleX(${pr.toFixed(4)})`; TLU.style.transform = `translateX(${(-pr * tlW).toFixed(1)}px)`;
+    TL26.classList.toggle('on', pr > 0.995); tlP = pr;
+  }
+}
+const TLB = $('#tl b'), TLU = $('#tl u'), TL26 = $('#tl26');
+
+/* ======================= الحلقة ======================= */
+let last = 0;
+function frame(ts) {
+  const t = ts / 1000, dt = Math.min(0.05, last ? t - last : 0.016); last = t; T = t;
+  // الحركة
+  if (mode === 'spring') {
+    const target = S[cur].y, k = 62, c = 2 * Math.sqrt(k);
+    vel += (-k * (posC - target) - c * vel) * dt; posC += vel * dt;
+    if (Math.abs(posC - target) < 0.6 && Math.abs(vel) < 5) { posC = target; vel = 0; if (!settled) { settled = true; arrive(cur); } }
+    else settled = false;
+  } else if (mode === 'glide') {
+    const f = clamp((T - glide.t0) / glide.dur, 0, 1); posC = lerp(glide.from, glide.to, eio(f));
+    if (f >= 1) { mode = 'spring'; cur = glide.idx; vel = 0; settled = false; }
+  } else settled = false;
+
+  // الخيط ينزل عند البداية
+  if (revealAnim) { const f = clamp((T - revealAnim.t0) / 1.6, 0, 1); revealY = revealAnim.from + eio(f) * 3.2 * H; if (f >= 1) { revealAnim = null; revealY = 1e9; } }
+
+  // الإصبع واللمس
+  if (grab.on) grab.k += (grab.kt - grab.k) * Math.min(1, dt * 10);
+  hold.pull += ((hold.on ? 0.9 : 0) - hold.pull) * Math.min(1, dt * (hold.on ? 7 : 3));
+  touch.a += ((touch.on ? 1 : 0) - touch.a) * Math.min(1, dt * (touch.on ? 16 : 5));
+  // تلميح لطيف إذا طال التوقّف في أول الحكاية
+  if (started && settled && mode === 'spring' && cur >= iL1 && cur < iNames && !S[cur].gate && nav < 8 && T - lastAct > 11) $('#hint').classList.add('on');
+
+  // الإمساك
+  if (cur === iHold && !solved.hold) {
+    if (hold.on) {
+      hold.p = Math.min(1, hold.p + dt / 2.7);
+      if (T - hold.lastPulse > 0.36) {
+        hold.lastPulse = T; pulses.push({ y: posC + (hold.y - H / 2) * hold.pull, t0: T, speed: 560, dir: 1, life: 1.5, a: 0.9 });
+        note(-7 + Math.floor(hold.p * 7), 0.13 + hold.p * 0.1); thump(0, 0.08 + hold.p * 0.12); vib(12);
+        blooms.push({ x: hold.x, y: hold.y, t0: T, dur: 0.9, r: 110 + hold.p * 170, a: 0.04 + hold.p * 0.07 });
+      }
+      if (hold.p >= 1) {
+        solved.hold = true; hold.on = false; litTarget = 1; holdMsg('وجدتِ الطريق…');
+        releaseGrab(false); burst(hold.x, hold.y + posC - H / 2, 46, 130);
+        chord([0, 4, 7], 0.24, 0.06); whoosh(3.9); tick([30, 40, 30], 4000);
+        setTimeout(() => startGlide(iReu, 3.7), 380);
+      }
+    } else hold.p = Math.max(0, hold.p - dt * 0.9);
+    lit = Math.max(lit, hold.p * 0.75);
+    if (!hold.on && hold.p === 0) lit = Math.max(0, lit - dt);
+  }
+  if (litTarget) lit = Math.min(1, lit + dt * 0.8);
+
+  // نبض القلب في النهاية
+  if (cur === iEnd && settled && T > hbNext) {
+    hbNext = T + 2.2;
+    [0, 0.26].forEach(o => { pulses.push({ y: posC, t0: T + o, speed: 420, dir: 1, life: 1.8, a: 0.8 }); pulses.push({ y: posC, t0: T + o, speed: 420, dir: -1, life: 1.8, a: 0.8 }); });
+    thump(0, 0.16); thump(0.26, 0.11);
+  }
+  for (let i = plucks.length - 1; i >= 0; i--) if (T - plucks[i].t0 > 2.4) plucks.splice(i, 1);
+
+  updateDOM(); draw(dt);
+  requestAnimationFrame(frame);
+}
+
+/* ======================= تشغيل ======================= */
+let rt = 0;
+addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(layout, 120); });
+const ready = Promise.race([document.fonts ? document.fonts.ready : Promise.resolve(), new Promise(r => setTimeout(r, 2600))]);
+// حبيبات فيلم خفيفة جداً
+try {
+  const gc = document.createElement('canvas'); gc.width = gc.height = 128;
+  const gx = gc.getContext('2d'), im = gx.createImageData(128, 128);
+  for (let i = 0; i < im.data.length; i += 4) { im.data[i] = im.data[i + 1] = im.data[i + 2] = 255; im.data[i + 3] = Math.random() < 0.5 ? (Math.random() * 12) | 0 : 0; }
+  gx.putImageData(im, 0, 0); $('#grain').style.backgroundImage = `url(${gc.toDataURL()})`;
+} catch (e) {}
+layout(); requestAnimationFrame(frame);
+ready.then(() => { READY = true; layout(); world.style.opacity = 1; });
+
+// للفحص فقط
+window.__k = {
+  S, jump(i) { cur = i; posC = S[i].y; vel = 0; mode = 'spring'; settled = false; },
+  begin, solve(g) { solved[g] = true; if (g === 'hold') { litTarget = 1; } if (g === 'knot') { knot.pts = [0, 1, 2, 3, 4, 5, 6, 7].map(k => ({ x: CX + Math.cos(k) * 60, y: H / 2 + Math.sin(k) * 60 })); completeKnot(); } },
+  poster, state: () => ({ cur, posC, mode, settled, started, solved: { ...solved }, lit, hold: hold.p })
+};
+})();
+</script>
+</body>
+</html>
